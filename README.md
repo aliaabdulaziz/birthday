@@ -87,3 +87,7 @@ To preview locally:
 ```sh
 npx wrangler dev       # or just open public/index.html in a browser
 ```
+
+## Map pins
+
+Outlet locations come from OpenStreetMap via the Overpass API. To refresh them: run `bash scripts/osm/fetch.sh` (writes `osm-sg.json` and `osm-my.json`), then `python3 scripts/osm/build.py sg scripts/osm/osm-sg.json` (and `my`) to produce `P_sg.json` / `P_my.json`, and paste those into the `P_SG` / `P_MY` objects in `public/index.html`. Brand matching rules live in `match.json` and `build.py`.
