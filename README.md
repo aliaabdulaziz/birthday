@@ -2,10 +2,10 @@
 
 A single-page website listing birthday freebies and discounts in **Singapore** and **Malaysia**: free drinks, cakes, buffets, attraction entry, retail vouchers, bank and hotel perks. Each perk is shown as a coupon with how to claim it, the catch, the validity window and links to its sources.
 
-**Live site:** https://birthday.hungryalia.workers.dev
+**Live site:** https://birthdaylah.com
 
-- Singapore: https://birthday.hungryalia.workers.dev/#sg (73 perks, last checked 11 Dec 2026)
-- Malaysia: https://birthday.hungryalia.workers.dev/#my (71 perks, last checked 12 Dec 2026)
+- Singapore: https://birthdaylah.com/#sg (73 perks, last checked 11 Dec 2026)
+- Malaysia: https://birthdaylah.com/#my (71 perks, last checked 12 Dec 2026)
 
 ## Features
 
@@ -88,6 +88,8 @@ npx wrangler login     # first time only
 npx wrangler deploy    # uploads ./public and publishes to birthday.<account>.workers.dev
 ```
 
+The custom domain `birthdaylah.com` (bought on Cloudflare Registrar) is attached to the Worker under **Workers & Pages → birthday → Settings → Domains & Routes**. The old `birthday.hungryalia.workers.dev` address still works.
+
 To preview locally:
 
 ```sh
@@ -109,4 +111,4 @@ The report form needs four settings on the `birthday` Worker. Until all four exi
 | `TURNSTILE_SECRET` | secret | Cloudflare dashboard > Workers & Pages > birthday > Settings > Variables and secrets |
 | `GITHUB_TOKEN` | secret | same place; a fine-grained token with **Issues: Read and write** on this repo only |
 
-Add the two secrets under both **Production** and **Previews Base** if you want to test on PR previews (Previews Base only applies to previews created afterwards). The Turnstile widget (site key in `wrangler.jsonc`) needs the hostnames `birthdaylah.com` and `hungryalia.workers.dev` (the second covers PR previews).
+Add the two secrets under both **Production** and **Previews Base** if you want to test on PR previews (Previews Base only applies to previews created afterwards). The Turnstile widget (site key in `wrangler.jsonc`) needs the hostnames `birthdaylah.com`, `www.birthdaylah.com` and `hungryalia.workers.dev` (the last covers PR previews).
