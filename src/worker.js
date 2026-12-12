@@ -125,10 +125,60 @@ async function handleReport(request, env) {
   return json({ ok: true });
 }
 
+// Same security headers as public/_headers, which Cloudflare doesn't apply to responses made here.
+const SECURITY = {
+  "strict-transport-security": "max-age=31536000; includeSubDomains",
+  "x-content-type-options": "nosniff",
+  "referrer-policy": "strict-origin-when-cross-origin",
+  "permissions-policy": "camera=(), microphone=(), geolocation=(), payment=(), usb=()",
+  "x-frame-options": "DENY",
+  "content-security-policy":
+    "default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com https://static.cloudflareinsights.com https://challenges.cloudflare.com; " +
+    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com; font-src https://fonts.gstatic.com; " +
+    "img-src 'self' data: blob: https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://unpkg.com; " +
+    "connect-src 'self' https://cloudflareinsights.com; frame-src https://challenges.cloudflare.com; object-src 'none'; " +
+    "base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests",
+};
+const secure = (res) => {
+  const out = new Response(res.body, res);
+  for (const [k, v] of Object.entries(SECURITY)) out.headers.set(k, v);
+  return out;
+};
+
+// /my is the Malaysia page: the same index.html, with Malaysia titles and links so search engines index it separately.
+const MY = {
+  title: "Malaysia birthday perks: free cakes, drinks and treats | birthdaylah",
+  description:
+    "Free cakes, drinks, buffets, theme park entry and vouchers you can claim in your birthday month in Malaysia, with how to claim each one.",
+  ogTitle: "Birthday perks in Malaysia",
+  url: "https://birthdaylah.com/my",
+};
+const setAttr = (name, value) => ({ element: (e) => e.setAttribute(name, value) });
+async function malaysiaPage(request, env) {
+  const res = await env.ASSETS.fetch(new Request(new URL("/", request.url), request));
+  if (!res.ok || !(res.headers.get("content-type") || "").includes("text/html")) return res;
+  const out = new HTMLRewriter()
+    .on("html", setAttr("lang", "en-MY"))
+    .on("title", { element: (e) => e.setInnerContent(MY.title) })
+    .on('meta[name="description"]', setAttr("content", MY.description))
+    .on('meta[property="og:description"]', setAttr("content", MY.description))
+    .on('meta[property="og:title"]', setAttr("content", MY.ogTitle))
+    .on('meta[property="og:url"]', setAttr("content", MY.url))
+    .on('link[rel="canonical"]', setAttr("href", MY.url))
+    .on("h1", { element: (e) => e.setInnerContent("Malaysia birthday perks") })
+    .transform(res);
+  const r = new Response(out.body, out);
+  r.headers.delete("etag");
+  r.headers.delete("content-length");
+  r.headers.set("cache-control", "public, max-age=0, must-revalidate");
+  return r;
+}
+
 export default {
   async fetch(request, env) {
     const { pathname } = new URL(request.url);
-    if (pathname === "/api/report") return handleReport(request, env);
+    if (pathname === "/api/report") return secure(await handleReport(request, env));
+    if (pathname === "/my" || pathname === "/my/") return secure(await malaysiaPage(request, env));
     // Anything else that isn't a static file: let the assets layer answer (404).
     return env.ASSETS.fetch(request);
   },
