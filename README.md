@@ -79,6 +79,11 @@ The "Can still join this month" filter shows both `"now"` and `"none"` perks. Th
 2. If it uses a new source, add it to `S_SG` / `S_MY` with the month it was last updated in the label.
 3. Set `ok` and `u` (plus `ul` if there is a lead time) using the rules above, and update the `checked` date in `CC` if you re-checked the whole list.
 
+## Keeping the data fresh
+
+- **Weekly link check** (`.github/workflows/check-links.yml`, Mondays 09:17 SGT, also on PRs that touch the site): `scripts/freshness/check_links.py` opens every source in `S_SG` / `S_MY`. Dead links (404/410, missing domain, redirect to a home page) open or update an issue labelled `dead-links`; it closes itself once all links work. Sites that block bots are reported as "could not check" and don't fail the run. Run it locally with `python3 scripts/freshness/check_links.py`.
+- **Monthly re-check** (1st of each month, Singapore time): a scheduled Claude task follows `scripts/freshness/MONTHLY.md` to re-verify every perk against current sources, update changed perks, remove ended ones, refresh "Recently confirmed" / "Check first", and open a PR titled `Monthly data re-check: <Month YYYY>` with a summary. Nothing goes live until the PR is merged.
+
 ## Deploying
 
 The site is a Cloudflare Worker named `birthday` with static assets, deployed with [Wrangler](https://developers.cloudflare.com/workers/wrangler/).

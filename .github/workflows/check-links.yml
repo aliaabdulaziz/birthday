@@ -1,0 +1,51 @@
+name: Check source links
+
+on:
+  schedule:
+    - cron: "17 1 * * 1"   # Mondays 09:17 Singapore time
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "public/index.html"
+      - "scripts/freshness/**"
+      - ".github/workflows/check-links.yml"
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check links
+        id: check
+        run: |
+          set +e
+          python3 scripts/freshness/check_links.py public/index.html --out report.md
+          echo "failed=$?" >> "$GITHUB_OUTPUT"
+          cat report.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Open or update the dead-links issue
+        if: steps.check.outputs.failed == '1' && github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh label create dead-links --color B60205 --description "Source links that stopped working" 2>/dev/null || true
+          n=$(gh issue list --label dead-links --state open --json number --jq '.[0].number')
+          { echo "The weekly check found source links that look dead. The monthly data re-check will replace them, or fix them by hand in \`S_SG\` / \`S_MY\`."; echo; cat report.md; } > body.md
+          if [ -n "$n" ]; then gh issue edit "$n" --body-file body.md; else gh issue create --title "Dead source links" --label dead-links --body-file body.md; fi
+      - name: Close the dead-links issue when all links work
+        if: steps.check.outputs.failed == '0' && github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for n in $(gh issue list --label dead-links --state open --json number --jq '.[].number'); do
+            gh issue close "$n" --comment "All source links work again."
+          done
+      - name: Fail the PR check if a link is dead
+        if: steps.check.outputs.failed == '1' && github.event_name == 'pull_request'
+        run: exit 1
