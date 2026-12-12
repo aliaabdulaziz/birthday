@@ -14,12 +14,15 @@ A single-page website listing birthday freebies and discounts in **Singapore** a
 - **Toggles** for "Free to join", "No min spend" and "Recently confirmed".
 - **Sign-up timing** tag on each coupon, plus a "Sign-up" filter: Any timing / Can still join this month (includes no sign-up needed) / No sign-up needed / Must join ahead. Useful because some programmes only give the perk if you joined before your birthday month.
 - Your last country, category, search, toggles and sign-up filter are remembered in `localStorage` (key `sgbday`).
+- **Sharing**: each coupon has a Share button that opens the phone's share sheet (or copies the text and link on desktop). The link is `#<country>/<perk>`, e.g. `#sg/swensen-s` (the perk part is the brand name lowercased with non-alphanumerics turned into `-`). Opening it shows only that perk, with its pins on the map. A "Share this site" button sits next to the country switch.
+- **Link previews**: Open Graph tags plus `public/og.png` (1200×630) so links preview nicely in WhatsApp and other chats.
 - No build step, no dependencies: everything (HTML, CSS, JS and data) lives in `public/index.html`.
 
 ## Repository layout
 
 ```
 public/index.html   the whole site, including the perk data
+public/og.png       link preview image for WhatsApp etc.
 wrangler.jsonc      Cloudflare Worker config (serves ./public as static assets)
 ```
 

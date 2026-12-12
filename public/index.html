@@ -4,6 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Birthday perks: Singapore & Malaysia</title>
+<meta name="description" content="Free cakes, drinks, buffets, park entry and vouchers you can claim in your birthday month in Singapore and Malaysia, with how to claim each one.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Birthday perks">
+<meta property="og:title" content="Birthday perks: Singapore &amp; Malaysia">
+<meta property="og:description" content="Free cakes, drinks, buffets, park entry and vouchers you can claim in your birthday month in Singapore and Malaysia, with how to claim each one.">
+<meta property="og:url" content="https://birthday.hungryalia.workers.dev/">
+<meta property="og:image" content="https://birthday.hungryalia.workers.dev/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A birthday cake with candles and the words Birthday perks, Singapore and Malaysia">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://birthday.hungryalia.workers.dev/">
 <meta name="claude:search" content="A searchable directory of birthday freebies, discounts and member rewards in Singapore and Malaysia, with a switch between the two countries, from cafés and buffets to attractions, retail, beauty and bank cards. Filter by category, search by brand, and keep only perks with free sign-up or no minimum spend, or that you can still join in your birthday month. Each perk lists what you get, how to claim it, the conditions and a source link. Styled like a festive coupon book.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
@@ -104,6 +116,15 @@ dd{margin:0}
 :root[data-theme=dark] .pinb:not(.on){color:#ff7aa2;border-color:#ff7aa2}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .pinb:not(.on){color:#ff7aa2;border-color:#ff7aa2}}
 .cp.flash{animation:fla 1.6s ease-out}
+.cp.deep{animation:fla 3.2s ease-out}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.acts .pinb{margin-top:0}
+.shb{display:inline-flex;align-items:center;gap:7px;font:700 14.5px "DM Sans",sans-serif;min-height:42px;padding:0 16px 0 12px;border-radius:999px;border:2px solid var(--line);background:none;color:var(--ink);cursor:pointer}
+.shb svg{width:18px;height:18px;flex:none}.shb:hover{border-color:var(--mut)}
+.hrow{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 14px}.hrow .cc{margin:0}
+.shs{display:inline-flex;align-items:center;gap:7px;font:700 14px "DM Sans",sans-serif;border:2px solid rgba(255,255,255,.55);border-radius:999px;padding:0 14px 0 11px;min-height:44px;background:none;color:#fff;cursor:pointer}
+.shs svg{width:17px;height:17px}.shs:hover{background:rgba(255,255,255,.12)}
+.toast{position:fixed;left:50%;bottom:max(20px,env(safe-area-inset-bottom));transform:translate(-50%,20px);background:#2a0a17;color:#fff;font:500 15px "DM Sans",sans-serif;padding:12px 18px;border-radius:12px;box-shadow:0 6px 24px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:.25s;z-index:2000;max-width:min(92vw,420px);text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
 @keyframes fla{0%,40%{box-shadow:0 0 0 4px var(--sun)}100%{box-shadow:0 1px 0 var(--line),0 0 0 1px var(--line)}}
 .nomapmsg{padding:14px;font-size:14px;color:var(--mut)}
 .empty{text-align:center;padding:48px 16px;color:var(--mut)}
@@ -126,6 +147,8 @@ footer p{margin:0 0 8px;max-width:80ch}
 .focusbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;color:var(--ink)}.focusbar[hidden]{display:none}.focusbar b{font-weight:700}
 .mbtn.on{background:var(--rasp);color:#fff}
 @media(max-width:760px){
+.hrow{margin-bottom:10px}
+.shs .lg{display:none}
 .hero.band{padding-block:20px 16px}
 h1{font-size:clamp(30px,9vw,40px);margin-bottom:8px}
 .lede{font-size:15.5px;margin-bottom:12px}
@@ -166,7 +189,7 @@ main.band{padding:14px max(4vw,12px) 24px}
 <header class="hero band">
   <div class="wrap">
     <div class="txt">
-      <div class="cc" role="group" aria-label="Country"><button data-cc="sg" aria-pressed="true">Singapore</button><button data-cc="my" aria-pressed="false">Malaysia</button></div>
+      <div class="hrow"><div class="cc" role="group" aria-label="Country"><button data-cc="sg" aria-pressed="true">Singapore</button><button data-cc="my" aria-pressed="false">Malaysia</button></div><button class="shs" id="shareSite" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>Share<span class="lg">&nbsp;this site</span></button></div>
       <h1 id="h1">Singapore birthday perks</h1>
       <p class="lede">Free cakes, drinks, buffets, park entry and vouchers you can claim in your birthday month, with how to claim each one and where the info came from.</p>
       <div class="stats" id="stats"></div>
@@ -240,6 +263,7 @@ main.band{padding:14px max(4vw,12px) 24px}
     <p>Not affiliated with any brand. Terms, amounts and tiers can change without notice.</p>
   </div>
 </footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH" crossorigin=""></script>
 <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js" integrity="sha384-eXVCORTRlv4FUUgS/xmOyr66XBVraen8ATNLMESp92FKXLAMiKkerixTiBvXriZr" crossorigin=""></script>
@@ -563,7 +587,9 @@ const slug=b=>"cp-"+b.toLowerCase().replace(/[^a-z0-9]+/g,"-");
 const PINSVG='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>';
 const pinTag=d=>(hasMap&&!(P[d.b]||[]).length)?'<span class="tag">No map pin</span>':"";
 const pinBtn=d=>{if(!hasMap)return "";const n=(P[d.b]||[]).length;if(!n)return "";const on=focus===d.b;return `<button class="pinb${on?" on":""}" type="button" data-pin="${esc(d.b)}" aria-pressed="${on}">${PINSVG}${on?"Back to all perks":n>1?`Show ${n} places on map`:"Show on map"}</button>`};
-const card=d=>`<article class="cp" id="${slug(d.b)}"><div class="top"><div class="cat"><span>${esc(C[d.c])}</span><span class="flag ${d.ok?"ok":""}">${d.ok?"Recently confirmed":"Check first"}</span></div><h3>${esc(d.b)}</h3><p class="perk">${esc(d.p)}</p><dl><dt>Claim</dt><dd>${esc(d.h)}</dd><dt>Catch</dt><dd>${esc(d.k)}</dd><dt>When</dt><dd>${esc(d.w)}</dd></dl><div class="tags">${d.f?'<span class="tag">Free to join</span>':'<span class="tag">Fee, top-up or eligibility</span>'}${d.n?'<span class="tag">No min spend</span>':'<span class="tag">Purchase needed</span>'}${utag(d)}${pinTag(d)}</div>${pinBtn(d)}</div><div class="stub"><span>Source</span>${d.s.map(k=>`<a href="${esc(S[k][1])}" target="_blank" rel="noopener">${esc(S[k][0])}</a>`).join("")}</div></article>`;
+const SHSVG='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>';
+const shareBtn=d=>`<button class="shb" type="button" data-share="${esc(d.b)}" aria-label="Share ${esc(d.b)} perk">${SHSVG}Share</button>`;
+const card=d=>`<article class="cp" id="${slug(d.b)}"><div class="top"><div class="cat"><span>${esc(C[d.c])}</span><span class="flag ${d.ok?"ok":""}">${d.ok?"Recently confirmed":"Check first"}</span></div><h3>${esc(d.b)}</h3><p class="perk">${esc(d.p)}</p><dl><dt>Claim</dt><dd>${esc(d.h)}</dd><dt>Catch</dt><dd>${esc(d.k)}</dd><dt>When</dt><dd>${esc(d.w)}</dd></dl><div class="tags">${d.f?'<span class="tag">Free to join</span>':'<span class="tag">Fee, top-up or eligibility</span>'}${d.n?'<span class="tag">No min spend</span>':'<span class="tag">Purchase needed</span>'}${utag(d)}${pinTag(d)}</div><div class="acts">${pinBtn(d)}${shareBtn(d)}</div></div><div class="stub"><span>Source</span>${d.s.map(k=>`<a href="${esc(S[k][1])}" target="_blank" rel="noopener">${esc(S[k][0])}</a>`).join("")}</div></article>`;
 const hasMap=typeof L!=="undefined"&&typeof L.markerClusterGroup==="function";
 const BOUNDS={sg:[[1.21,103.6],[1.47,104.04]],my:[[0.85,99.6],[7.4,119.3]]};
 let map=null,cl=null,showMap=true,base=[];
@@ -573,7 +599,7 @@ let focus=null;
 const setFocusUI=()=>{$("focusBar").hidden=!focus;$("maphint").hidden=!!focus;$("mapReset").hidden=!!focus;if(focus)$("focusName").textContent=focus};
 const list=()=>{
   let r=base;
-  if(focus){r=base.filter(d=>d.b===focus);$("grid").innerHTML=r.map(card).join("");$("empty").hidden=true;$("count").textContent=`Showing only ${focus} · ${(P[focus]||[]).length} places on the map`;return}
+  if(focus){r=base.filter(d=>d.b===focus);$("grid").innerHTML=r.map(card).join("");$("empty").hidden=true;{const n=(P[focus]||[]).length;$("count").textContent=`Showing only ${focus} · `+(n?`${n} place${n>1?"s":""} on the map`:"no map pin")};return}
   if(geoOn()){const bd=map.getBounds(),any=$("fAny").checked;r=base.filter(d=>P[d.b]&&P[d.b].some(x=>bd.contains([x[0],x[1]])));if(any)r=r.concat(base.filter(d=>!P[d.b]))}
   $("grid").innerHTML=r.map(card).join("");
   $("empty").hidden=r.length>0;
@@ -596,9 +622,12 @@ chips.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)retur
 $("reset").addEventListener("click",()=>{cat="all";focus=null;$("q").value="";$("fAny").checked=true;if(map)fitCC();["fFree","fNoMin","fOk"].forEach(id=>$(id).checked=false);$("fU").value="";chips.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x.dataset.c==="all"));render()});
 document.querySelector(".cc").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.dataset.cc===cc)return;setCC(b.dataset.cc);render()});
 let s=null;try{s=JSON.parse(localStorage.getItem("sgbday")||"null")}catch(e){}
-const hc=location.hash.slice(1).toLowerCase();
+const parseHash=()=>{const [c,k]=location.hash.slice(1).toLowerCase().split("/");return{c:CC[c]?c:"",k:k||""}};
+const findPerk=(c,k)=>k&&CC[c]?CC[c].D.find(d=>slug(d.b)==="cp-"+k):null;
+const hp=parseHash(),hc=hp.c;
 const startCC=CC[hc]?hc:(s&&CC[s.cc]?s.cc:"sg");
-if(s&&(s.cc||"sg")===startCC){cat=C[s.cat]?s.cat:"all";$("q").value=s.q||"";$("fFree").checked=!!s.fF;$("fNoMin").checked=!!s.fN;$("fOk").checked=!!s.fO;$("fU").value=["now","none","ahead"].includes(s.fU)?s.fU:"";if(s.fA===false)$("fAny").checked=false}
+const deep=findPerk(hc,hp.k);
+if(s&&!deep&&(s.cc||"sg")===startCC){cat=C[s.cat]?s.cat:"all";$("q").value=s.q||"";$("fFree").checked=!!s.fF;$("fNoMin").checked=!!s.fN;$("fOk").checked=!!s.fO;$("fU").value=["now","none","ahead"].includes(s.fU)?s.fU:"";if(s.fA===false)$("fAny").checked=false}
 if(s&&s.mh)showMap=false;
 const fBtn=$("fBtn"),barEl=document.querySelector(".bar");
 const nAct=()=>{const n=["fFree","fNoMin","fOk"].filter(id=>$(id).checked).length+($("fU").value?1:0)+($("fAny").checked||$("anyLab").hidden?0:1);$("fN").hidden=!n;$("fN").textContent=n};
@@ -624,8 +653,28 @@ if(hasMap){
 }
 setCC(startCC,true);
 setShow(hasMap&&showMap);nAct();
-addEventListener("hashchange",()=>{const h=location.hash.slice(1).toLowerCase();if(CC[h]&&h!==cc){setCC(h);render()}});
+/* sharing */
+const SITE=/^https?:$/.test(location.protocol)?location.origin+location.pathname:"https://birthday.hungryalia.workers.dev/";
+const perkURL=d=>SITE+"#"+cc+"/"+slug(d.b).slice(3);
+let toastT=0;const toast=m=>{const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("on"),3200)};
+const copyText=async s=>{try{await navigator.clipboard.writeText(s);return true}catch(e){const ta=document.createElement("textarea");ta.value=s;ta.setAttribute("readonly","");ta.style.cssText="position:fixed;opacity:0";document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand("copy")}catch(e2){}ta.remove();return ok}};
+const shareIt=async(title,text,url)=>{
+  if(navigator.share&&matchMedia("(pointer:coarse)").matches){try{await navigator.share({title,text,url});return}catch(e){if(e.name==="AbortError")return}}
+  toast(await copyText(text+" "+url)?"Copied! Paste it into WhatsApp or any chat.":"Could not copy. The link is: "+url);
+};
+const where=()=>cc==="my"?"Malaysia":"Singapore";
+$("grid").addEventListener("click",e=>{const b=e.target.closest("[data-share]");if(!b)return;const d=D.find(x=>x.b===b.dataset.share);if(!d)return;
+  shareIt(d.b+" birthday perk","🎂 "+d.b+" birthday perk in "+where()+": "+d.p+".",perkURL(d))});
+$("shareSite").addEventListener("click",()=>shareIt(CC[cc].h1,"🎂 Free birthday treats in "+where()+": cakes, drinks, buffets, park entry and more, with how to claim each one.",SITE+"#"+cc));
+const openPerk=d=>{
+  if(hasMap){const n=(P[d.b]||[]).length;if(n&&!showMap)setShow(true);focus=d.b;setFocusUI();drawPins();list();if(n)map.fitBounds(L.latLngBounds(P[d.b].map(x=>[x[0],x[1]])).pad(.15),{maxZoom:16})}
+  setTimeout(()=>{const el=document.getElementById(slug(d.b));if(!el)return;el.scrollIntoView({behavior:"smooth",block:"center"});el.classList.remove("deep");void el.offsetWidth;el.classList.add("deep")},250);
+};
+addEventListener("hashchange",()=>{const h=parseHash();if(!h.c)return;const d=findPerk(h.c,h.k);
+  if(d){if(h.c!==cc)setCC(h.c);$("reset").click();openPerk(d);return}
+  if(h.c!==cc){setCC(h.c);render()}});
 render();
+if(deep)openPerk(deep);
 /* cake decorations */
 const ns="http://www.w3.org/2000/svg";
 let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
