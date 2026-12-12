@@ -1,12 +1,13 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-SG">
 <head>
 <meta charset="utf-8">
+<script>if(location.hostname==="www.birthdaylah.com")location.replace("https://birthdaylah.com"+location.pathname+location.search+location.hash)</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Birthday perks: Singapore & Malaysia</title>
+<title>Singapore birthday perks: free cakes, drinks and treats | birthdaylah</title>
 <meta name="description" content="Free cakes, drinks, buffets, park entry and vouchers you can claim in your birthday month in Singapore and Malaysia, with how to claim each one.">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Birthday perks">
+<meta property="og:site_name" content="birthdaylah">
 <meta property="og:title" content="Birthday perks: Singapore &amp; Malaysia">
 <meta property="og:description" content="Free cakes, drinks, buffets, park entry and vouchers you can claim in your birthday month in Singapore and Malaysia, with how to claim each one.">
 <meta property="og:url" content="https://birthdaylah.com/">
@@ -16,11 +17,18 @@
 <meta property="og:image:alt" content="A birthday cake with candles and the words Birthday perks, Singapore and Malaysia">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://birthdaylah.com/">
+<link rel="alternate" hreflang="en-SG" href="https://birthdaylah.com/">
+<link rel="alternate" hreflang="en-MY" href="https://birthdaylah.com/my">
+<link rel="alternate" hreflang="x-default" href="https://birthdaylah.com/">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#c8174f">
 <meta name="claude:search" content="A searchable directory of birthday freebies, discounts and member rewards in Singapore and Malaysia, with a switch between the two countries, from cafés and buffets to attractions, retail, beauty and bank cards. Filter by category, search by brand, and keep only perks with free sign-up or no minimum spend, or that you can still join in your birthday month. Each perk lists what you get, how to claim it, the conditions and a source link. Styled like a festive coupon book.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://unpkg.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="">
-<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" integrity="sha384-pmjIAcz2bAn0xukfxADbZIb3t8oRT9Sv0rvO+BR5Csr6Dhqq+nZs59P0pPKQJkEV" crossorigin="">
 <style>
 /* VOICE occasion, but useful: a coupon book you actually take to the counter
    IDEA a strip of tear-off birthday coupons, each with a perforated stub holding its source
@@ -262,9 +270,16 @@ html:has(.plan[open]){overflow:hidden}
 .rfine{margin:0;font-size:13px;color:var(--mut)}
 .rdl{width:min(520px,calc(100vw - 32px))}
 @media(max-width:600px){.rdl{height:auto;max-height:94dvh;margin:auto 0 0;border-radius:18px 18px 0 0}}
+/* skip link, bigger tap targets on touch screens, map placeholder */
+.skip{position:absolute;left:12px;top:-60px;z-index:1000;background:var(--sun);color:#2a0a17;padding:10px 16px;border-radius:10px;font-weight:700;text-decoration:none}
+.skip:focus{top:12px;outline:3px solid #2a0a17}
+#grid:focus{outline:none}
+.maploading{margin:0;padding:14px;font-size:14px;color:var(--mut)}
+@media(pointer:coarse){.ib{width:44px;height:44px;margin:-11px -8px -11px -6px}.ib+.ib{margin-left:-6px}}
 </style>
 </head>
 <body>
+<a class="skip" href="#grid">Skip to the perks</a>
 <header class="hero band">
   <div class="wrap">
     <div class="txt">
@@ -314,10 +329,10 @@ html:has(.plan[open]){overflow:hidden}
   <div class="wrap lay" id="lay">
     <aside class="mapbox" id="mapbox" aria-label="Map of perk locations">
       <div class="maphead"><span id="focusBar" class="focusbar" hidden><span>Only <b id="focusName"></b></span><button class="mbtn on" id="focusClear" type="button">Show all ✕</button></span><span id="maphint">Pan or zoom the map to filter the list to what’s in view.</span><button class="mbtn" id="mapReset" type="button">Reset view</button><button class="mbtn" id="mapHide" type="button" aria-expanded="true">Hide map</button></div>
-      <div id="map"></div>
+      <div id="map"><p class="maploading">Loading map…</p></div>
     </aside>
     <div class="list">
-      <div class="grid" id="grid"></div>
+      <div class="grid" id="grid" tabindex="-1"></div>
       <div class="empty" id="empty" hidden><span id="emptyMsg">No perks match.</span><br><button class="chip" id="reset">Clear filters</button></div>
     </div>
   </div>
@@ -370,8 +385,6 @@ html:has(.plan[open]){overflow:hidden}
 </dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH" crossorigin=""></script>
-<script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js" integrity="sha384-eXVCORTRlv4FUUgS/xmOyr66XBVraen8ATNLMESp92FKXLAMiKkerixTiBvXriZr" crossorigin=""></script>
 <script>
 {
 const S_SG={
@@ -674,7 +687,7 @@ const P_MY={
 
 const esc=t=>String(t).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
 const $=id=>document.getElementById(id);
-const CC={sg:{S:S_SG,D:D_SG,P:P_SG,h1:"Singapore birthday perks",checked:"Last checked 12 December 2026.",ph:"Search a brand or perk, e.g. buffet, cake, Starbucks",tips:"\n      <div><h3>Sign up early</h3><p>Many programmes need your birth date on file before the month starts (use the Sign-up filter to see which), or a first purchase beforehand (Starbucks, Boost, Plain Vanilla, Gelatissimo, Yo-Chi).</p></div>\n      <div><h3>Bring photo ID</h3><p>Expect to show NRIC, passport or another ID with your birth date, and the member card or app.</p></div>\n      <div><h3>Watch the window</h3><p>Most perks run the whole birthday month, but some are birthday-day only (Swensen's), birthday \u00b11 day (Ikkousha) or \u00b114 days (Boost).</p></div>\n      <div><h3>Read the catch</h3><p>Group buffets need paying friends, vouchers have minimum spends, and a few programmes charge a joining fee. The labels on each coupon flag these.</p></div>",foot:"Compiled from brand pages and Singapore deal roundups published in 2026. Each coupon links its source and the date that source was last updated. \"Recently confirmed\" means a brand page or at least one roundup updated from October 2026 onward; \"Check first\" means the only source is older or sources disagree."},my:{S:S_MY,D:D_MY,P:P_MY,h1:"Malaysia birthday perks",checked:"Last checked 12 December 2026.",ph:"Search a brand or perk, e.g. buffet, cake, Zoo Negara",tips:"\n      <div><h3>Sign up early</h3><p>Many apps need your birthday on file before the month starts (use the Sign-up filter to see which), or a first purchase beforehand (Boost Juice, llaollao, i-City needs 30 days).</p></div>\n      <div><h3>Bring your MyKad</h3><p>Expect to show MyKad, MyKid or a passport with your birth date. Free entry at Zoo Negara and KL Tower is for Malaysian citizens.</p></div>\n      <div><h3>Watch the window</h3><p>Most perks run the whole birthday month, but some are birthday-day only (Potato Corner, Bar BQ Plaza), \u00b11 day (Ah Cheng Laksa) or after your birthday only (Zoo Negara).</p></div>\n      <div><h3>Read the catch</h3><p>Hotpot and buffet deals need paying friends, vouchers have minimum spends, and a few cards charge a joining fee or top-up. The labels on each coupon flag these.</p></div>",foot:"Compiled from Malaysian deal roundups and brand pages published 2024 to 2026. Each coupon links its source and the date that source was last updated. \"Recently confirmed\" means at least one roundup or brand page updated from October 2026 onward lists the perk; \"Check first\" means the only sources are older, thin or disagree."}};
+const CC={sg:{S:S_SG,D:D_SG,P:P_SG,h1:"Singapore birthday perks",t:"Singapore birthday perks: free cakes, drinks and treats | birthdaylah",checked:"Last checked 12 December 2026.",ph:"Search a brand or perk, e.g. buffet, cake, Starbucks",tips:"\n      <div><h3>Sign up early</h3><p>Many programmes need your birth date on file before the month starts (use the Sign-up filter to see which), or a first purchase beforehand (Starbucks, Boost, Plain Vanilla, Gelatissimo, Yo-Chi).</p></div>\n      <div><h3>Bring photo ID</h3><p>Expect to show NRIC, passport or another ID with your birth date, and the member card or app.</p></div>\n      <div><h3>Watch the window</h3><p>Most perks run the whole birthday month, but some are birthday-day only (Swensen's), birthday \u00b11 day (Ikkousha) or \u00b114 days (Boost).</p></div>\n      <div><h3>Read the catch</h3><p>Group buffets need paying friends, vouchers have minimum spends, and a few programmes charge a joining fee. The labels on each coupon flag these.</p></div>",foot:"Compiled from brand pages and Singapore deal roundups published in 2026. Each coupon links its source and the date that source was last updated. \"Recently confirmed\" means a brand page or at least one roundup updated from October 2026 onward; \"Check first\" means the only source is older or sources disagree."},my:{S:S_MY,D:D_MY,P:P_MY,h1:"Malaysia birthday perks",t:"Malaysia birthday perks: free cakes, drinks and treats | birthdaylah",checked:"Last checked 12 December 2026.",ph:"Search a brand or perk, e.g. buffet, cake, Zoo Negara",tips:"\n      <div><h3>Sign up early</h3><p>Many apps need your birthday on file before the month starts (use the Sign-up filter to see which), or a first purchase beforehand (Boost Juice, llaollao, i-City needs 30 days).</p></div>\n      <div><h3>Bring your MyKad</h3><p>Expect to show MyKad, MyKid or a passport with your birth date. Free entry at Zoo Negara and KL Tower is for Malaysian citizens.</p></div>\n      <div><h3>Watch the window</h3><p>Most perks run the whole birthday month, but some are birthday-day only (Potato Corner, Bar BQ Plaza), \u00b11 day (Ah Cheng Laksa) or after your birthday only (Zoo Negara).</p></div>\n      <div><h3>Read the catch</h3><p>Hotpot and buffet deals need paying friends, vouchers have minimum spends, and a few cards charge a joining fee or top-up. The labels on each coupon flag these.</p></div>",foot:"Compiled from Malaysian deal roundups and brand pages published 2024 to 2026. Each coupon links its source and the date that source was last updated. \"Recently confirmed\" means at least one roundup or brand page updated from October 2026 onward lists the perk; \"Check first\" means the only sources are older, thin or disagree."}};
 let S,D,P={},cc="sg";
 /* visitor's own data: saved perks, planner month and ticks (localStorage "sgbday-me") */
 let ME={m:0,saved:{},done:{},ps:false,pf:false};
@@ -694,7 +707,7 @@ chips.innerHTML=`<button class="chip" data-c="all" aria-pressed="${cat==="all"}"
 };
 const setCC=(c,keep)=>{cc=CC[c]?c:"sg";const x=CC[cc];S=x.S;D=x.D;P=x.P||{};if(!keep)cat="all";
 $("h1").textContent=x.h1;$("checked").textContent=x.checked;$("q").placeholder=x.ph;$("tips").innerHTML=x.tips;$("foot").textContent=x.foot;
-document.title=x.h1;document.documentElement.lang=cc==="my"?"en-MY":"en-SG";
+document.title=x.t;document.documentElement.lang=cc==="my"?"en-MY":"en-SG";
 document.querySelectorAll(".cc button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.cc===cc));
 setup();base=[];focus=null;if(map)fitCC();};
 const utag=d=>d.u==="ahead"?`<span class="tag ah" title="${esc(d.ul||"")}">Join ahead</span>`:d.u==="now"?`<span class="tag go" title="${esc(d.ul||"")}">Can join this month</span>`:d.u==="none"?'<span class="tag go">No sign-up</span>':'<span class="tag nt">Sign-up timing unknown</span>';
@@ -710,13 +723,16 @@ const heartBtn=d=>{const on=isSaved(d.b);return `<button class="ib hb" type="but
 const repURL=d=>"https://github.com/aliaabdulaziz/birthday/issues/new?"+new URLSearchParams({template:"perk-report.yml",title:"Perk report: "+d.b+" ("+where()+")",perk:d.b+": "+d.p,country:where(),link:perkURL(d)}).toString();
 const shareBtn=d=>`<button class="shb" type="button" data-share="${esc(d.b)}" aria-label="Share ${esc(d.b)} perk">${SHSVG}Share</button>`;
 const card=d=>`<article class="cp" id="${slug(d.b)}"><div class="top"><div class="cat"><span>${esc(C[d.c])}</span><span class="flag ${d.ok?"ok":""}">${d.ok?"Recently confirmed":"Check first"}</span>${heartBtn(d)}<button class="ib" type="button" data-src aria-expanded="false" aria-controls="src-${slug(d.b)}" aria-label="Sources for ${esc(d.b)}" title="Sources">${ISVG}</button></div><div class="src" id="src-${slug(d.b)}" hidden><b>Source${d.s.length>1?"s":""}</b>${d.s.map(k=>`<a href="${esc(S[k][1])}" target="_blank" rel="noopener">${esc(S[k][0])}</a>`).join("")}</div><h3>${esc(d.b)}</h3><p class="perk">${esc(d.p)}</p><dl><dt>Claim</dt><dd>${esc(d.h)}</dd><dt>Catch</dt><dd>${esc(d.k)}</dd><dt>When</dt><dd>${esc(d.w)}</dd></dl><div class="tags">${d.f?'<span class="tag go">Free to join</span>':'<span class="tag ah">Fee or criteria to join</span>'}${d.n?'<span class="tag go">No spend needed</span>':'<span class="tag ah">Spend needed</span>'}${utag(d)}</div><div class="acts">${pinBtn(d)}${shareBtn(d)}<a class="rep" href="${esc(repURL(d))}" target="_blank" rel="noopener" data-report="${esc(d.b)}">Report an issue</a></div></div></article>`;
-const hasMap=typeof L!=="undefined"&&typeof L.markerClusterGroup==="function";
+let hasMap=false;
 const BOUNDS={sg:[[1.21,103.6],[1.47,104.04]],my:[[0.85,99.6],[7.4,119.3]]};
 let map=null,cl=null,showMap=true,base=[];
 const fitCC=()=>map.fitBounds(BOUNDS[cc]||BOUNDS.sg);
 const geoOn=()=>!!(map&&showMap);
 let focus=null;
-const setFocusUI=()=>{$("focusBar").hidden=!focus;$("maphint").hidden=!!focus;$("mapReset").hidden=!!focus;if(focus)$("focusName").textContent=focus};
+const ORIGIN=/^https?:$/.test(location.protocol)?location.origin:"https://birthdaylah.com";
+const urlFor=(c,k)=>(c==="my"?"/my":"/")+(k?"#"+k:"");
+const syncURL=()=>{if(!/^https?:$/.test(location.protocol))return;try{history.replaceState(null,"",urlFor(cc,focus?slug(focus).slice(3):""))}catch(e){}};
+const setFocusUI=()=>{syncURL();$("focusBar").hidden=!focus;$("maphint").hidden=!!focus;$("mapReset").hidden=!!focus;if(focus)$("focusName").textContent=focus};
 const list=()=>{
   let r=base;
   if(focus){r=base.filter(d=>d.b===focus);$("grid").innerHTML=r.map(card).join("");$("empty").hidden=true;{const n=(P[focus]||[]).length;$("count").textContent=`Showing only ${focus} · `+(n?`${n} place${n>1?"s":""} on the map`:"no map pin")};return}
@@ -726,7 +742,7 @@ const list=()=>{
   $("emptyMsg").textContent=geoOn()&&base.length?"No perks with a pin in this map area. Zoom out or move the map.":cat==="saved"&&!lst("saved").length?"Nothing in My list yet. Tap the ♡ on a perk to save it here.":"No perks match.";
   $("count").textContent=`Showing ${r.length} of ${D.length}`+(geoOn()?` · ${r.filter(d=>P[d.b]).length} with a pin in view`:"");
 };
-const pinIcon=hasMap?L.divIcon({className:"pin",iconSize:[18,18]}):null;
+let pinIcon=null;
 const drawPins=()=>{if(!map)return;cl.clearLayers();const ms=[];(focus?base.filter(d=>d.b===focus):base).forEach(d=>(P[d.b]||[]).forEach(x=>{const m=L.marker([x[0],x[1]],{icon:pinIcon,title:d.b,alt:d.b});m.bindPopup(()=>`<div class="pop"><b>${esc(d.b)}</b>${x[2]?`<span>${esc(x[2])}</span>`:""}<p>${esc(d.p)}</p><button class="chip" type="button" data-go="${esc(d.b)}">See coupon</button></div>`);ms.push(m)}));cl.addLayers(ms)};
 const render=()=>{
   const q=$("q").value.trim().toLowerCase();
@@ -734,7 +750,6 @@ const render=()=>{
   base=D.filter(d=>(cat==="all"||(cat==="saved"?isSaved(d.b):d.c===cat))&&(!fF||d.f)&&(!fN||d.n)&&(!fO||d.ok)&&(!fU||(fU==="now"?(d.u==="now"||d.u==="none"):d.u===fU))&&(!q||(d.b+" "+d.p+" "+d.h+" "+d.k+" "+C[d.c]).toLowerCase().includes(q))).sort((a,b)=>a.b.localeCompare(b.b));
   if(focus&&!base.some(d=>d.b===focus))focus=null;
   setFocusUI();drawPins();list();
-  try{history.replaceState(null,"","#"+cc)}catch(e){}
   try{localStorage.setItem("sgbday",JSON.stringify({cc,cat,q:$("q").value,fF,fN,fO,fU,fA,mh:!showMap}))}catch(e){}
 };
 chips.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;cat=b.dataset.c;chips.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x===b));render()});
@@ -742,7 +757,9 @@ chips.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)retur
 $("reset").addEventListener("click",()=>{cat="all";focus=null;$("q").value="";$("fAny").checked=true;if(map)fitCC();["fFree","fNoMin","fOk"].forEach(id=>$(id).checked=false);$("fU").value="";chips.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x.dataset.c==="all"));render()});
 document.querySelector(".cc").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.dataset.cc===cc)return;setCC(b.dataset.cc);render()});
 let s=null;try{s=JSON.parse(localStorage.getItem("sgbday")||"null")}catch(e){}
-const parseHash=()=>{const [c,k]=location.hash.slice(1).toLowerCase().split("/");return{c:CC[c]?c:"",k:k||""}};
+/* links: / is Singapore, /my is Malaysia, #<perk> or #plan after it; older #sg/<perk> and #my/<perk> links still work */
+const pathCC=()=>/^\/my\/?$/i.test(location.pathname)?"my":/^\/sg\/?$/i.test(location.pathname)?"sg":"";
+const parseHash=()=>{const p=location.hash.slice(1).toLowerCase().split("/");if(CC[p[0]])return{c:p[0],k:p[1]||""};const k=p[0]||"";return{c:pathCC()||(k&&k!=="plan"?"sg":""),k}};
 const findPerk=(c,k)=>k&&CC[c]?CC[c].D.find(d=>slug(d.b)==="cp-"+k):null;
 const hp=parseHash(),hc=hp.c;
 const startCC=CC[hc]?hc:(s&&CC[s.cc]?s.cc:"sg");
@@ -755,27 +772,37 @@ fBtn.addEventListener("click",()=>{const o=!barEl.classList.contains("open");bar
 ["fFree","fNoMin","fOk","fU","fAny"].forEach(id=>$(id).addEventListener("input",nAct));$("reset").addEventListener("click",nAct);
 const setBar=()=>document.documentElement.style.setProperty("--barh",document.querySelector(".bar").offsetHeight+"px");
 setBar();addEventListener("resize",setBar);
-const setShow=v=>{showMap=v;$("lay").classList.toggle("nomap",!v);$("mapHide").textContent=v?"Hide map":"Show map";$("mapHide").setAttribute("aria-expanded",v);$("anyLab").hidden=!v;if(v&&map){map.invalidateSize();fitCC()}};
-if(hasMap){
+const setShow=v=>{showMap=v;$("lay").classList.toggle("nomap",!v);$("mapHide").textContent=v?"Hide map":"Show map";$("mapHide").setAttribute("aria-expanded",v);$("anyLab").hidden=!v;if(v&&map){map.invalidateSize();fitCC()}if(v&&!map)wantMap()};
+/* the map (Leaflet from unpkg) loads only when its box is near the screen, so the list shows straight away */
+const clearFocus=()=>{if(!focus)return;focus=null;setFocusUI();drawPins();list()};
+$("focusClear").addEventListener("click",()=>{clearFocus();if(map)fitCC()});
+$("mapHide").addEventListener("click",()=>{setShow(!showMap);render()});
+const LJS=[["https://unpkg.com/leaflet@1.9.4/dist/leaflet.js","sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH"],["https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js","sha384-eXVCORTRlv4FUUgS/xmOyr66XBVraen8ATNLMESp92FKXLAMiKkerixTiBvXriZr"]];
+const LCSS=[["https://unpkg.com/leaflet@1.9.4/dist/leaflet.css","sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H"],["https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css","sha384-pmjIAcz2bAn0xukfxADbZIb3t8oRT9Sv0rvO+BR5Csr6Dhqq+nZs59P0pPKQJkEV"]];
+const addTag=(tag,url,sri)=>new Promise((ok,no)=>{const e=document.createElement(tag);e.crossOrigin="";e.integrity=sri;e.onload=ok;e.onerror=no;if(tag==="link"){e.rel="stylesheet";e.href=url;document.head.appendChild(e)}else{e.src=url;e.async=false;document.body.appendChild(e)}});
+let mapLoad=null,mapObs=null;
+const mapFail=()=>{const m=$("map");if(m)m.outerHTML='<p class="nomapmsg">The map could not load here, so all perks are listed.</p>';$("mapReset").hidden=true;$("mapHide").hidden=true;$("maphint").hidden=true;$("anyLab").hidden=true};
+const loadMap=()=>mapLoad||(mapLoad=Promise.all([...LCSS.map(([u,s])=>addTag("link",u,s)),...LJS.map(([u,s])=>addTag("script",u,s))]).then(()=>{if(typeof L==="undefined"||typeof L.markerClusterGroup!=="function")throw new Error("no leaflet");initMap()}).catch(mapFail));
+const wantMap=()=>{if(map||mapLoad||mapObs)return;if(!("IntersectionObserver" in window)){loadMap();return}mapObs=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){mapObs.disconnect();loadMap()}},{rootMargin:"300px"});mapObs.observe($("mapbox"))};
+const initMap=()=>{
+  hasMap=true;pinIcon=L.divIcon({className:"pin",iconSize:[18,18]});
+  $("map").textContent="";
   map=L.map("map",{zoomSnap:.5,minZoom:5});
   L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
   cl=L.markerClusterGroup({showCoverageOnHover:false,maxClusterRadius:48,chunkedLoading:true,iconCreateFunction:c=>L.divIcon({html:`<b>${c.getChildCount()}</b>`,className:"mcl",iconSize:[40,40]})});
   map.addLayer(cl);
   map.on("moveend",()=>{if(showMap)list()});
   $("mapReset").addEventListener("click",()=>{clearFocus();fitCC()});
-  $("mapHide").addEventListener("click",()=>{setShow(!showMap);render()});
   $("map").addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(!b)return;const el=document.getElementById(slug(b.dataset.go));if(el){el.scrollIntoView({behavior:"smooth",block:"center"});el.classList.remove("flash");void el.offsetWidth;el.classList.add("flash")}});
-  const clearFocus=()=>{if(!focus)return;focus=null;setFocusUI();drawPins();list()};
-  $("focusClear").addEventListener("click",()=>{clearFocus();fitCC()});
   $("grid").addEventListener("click",e=>{const b=e.target.closest("[data-pin]");if(!b)return;const pts=(P[b.dataset.pin]||[]).map(x=>[x[0],x[1]]);if(!pts.length)return;if(focus===b.dataset.pin){clearFocus();fitCC();return}if(!showMap)setShow(true);focus=b.dataset.pin;setFocusUI();drawPins();list();map.fitBounds(L.latLngBounds(pts).pad(.15),{maxZoom:16});scrollTo({top:$("lay").getBoundingClientRect().top+scrollY-document.querySelector(".bar").offsetHeight-12,behavior:"smooth"})});
-}else{
-  $("map").outerHTML='<p class="nomapmsg">The map could not load here, so all perks are listed.</p>';$("mapReset").hidden=true;$("mapHide").hidden=true;$("maphint").hidden=true;$("anyLab").hidden=true;
-}
+  const fp=focus&&(P[focus]||[]);
+  if(fp&&fp.length)map.fitBounds(L.latLngBounds(fp.map(x=>[x[0],x[1]])).pad(.15),{maxZoom:16});else fitCC();
+  render();
+};
 setCC(startCC,true);
-setShow(hasMap&&showMap);nAct();
+setShow(showMap);nAct();
 /* sharing */
-const SITE=/^https?:$/.test(location.protocol)?location.origin+location.pathname:"https://birthdaylah.com/";
-const perkURL=d=>SITE+"#"+cc+"/"+slug(d.b).slice(3);
+const perkURL=d=>ORIGIN+urlFor(cc,slug(d.b).slice(3));
 let toastT=0;const toast=m=>{const t=$("toast");(document.querySelector("dialog[open]")||document.body).appendChild(t);t.textContent=m;t.classList.add("on");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("on"),3200)};
 const copyText=async s=>{try{await navigator.clipboard.writeText(s);return true}catch(e){const ta=document.createElement("textarea");ta.value=s;ta.setAttribute("readonly","");ta.style.cssText="position:fixed;opacity:0";document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand("copy")}catch(e2){}ta.remove();return ok}};
 const shareIt=async(title,text,url)=>{
@@ -786,9 +813,9 @@ const where=()=>cc==="my"?"Malaysia":"Singapore";
 $("grid").addEventListener("click",e=>{const b=e.target.closest("[data-src]");if(!b)return;const o=b.getAttribute("aria-expanded")!=="true";b.setAttribute("aria-expanded",o);document.getElementById(b.getAttribute("aria-controls")).hidden=!o});
 $("grid").addEventListener("click",e=>{const b=e.target.closest("[data-share]");if(!b)return;const d=D.find(x=>x.b===b.dataset.share);if(!d)return;
   shareIt(d.b+" birthday perk","🎂 "+d.b+" birthday perk in "+where()+": "+d.p+".",perkURL(d))});
-$("shareSite").addEventListener("click",()=>shareIt(CC[cc].h1,"🎂 Free birthday treats in "+where()+": cakes, drinks, buffets, park entry and more, with how to claim each one.",SITE+"#"+cc));
+$("shareSite").addEventListener("click",()=>shareIt(CC[cc].h1,"🎂 Free birthday treats in "+where()+": cakes, drinks, buffets, park entry and more, with how to claim each one.",ORIGIN+urlFor(cc)));
 const openPerk=d=>{
-  if(hasMap){const n=(P[d.b]||[]).length;if(n&&!showMap)setShow(true);focus=d.b;setFocusUI();drawPins();list();if(n)map.fitBounds(L.latLngBounds(P[d.b].map(x=>[x[0],x[1]])).pad(.15),{maxZoom:16})}
+  {const n=(P[d.b]||[]).length;if(n&&!showMap)setShow(true);focus=d.b;setFocusUI();drawPins();list();if(n&&map)map.fitBounds(L.latLngBounds(P[d.b].map(x=>[x[0],x[1]])).pad(.15),{maxZoom:16});else if(n)loadMap()}
   setTimeout(()=>{const el=document.getElementById(slug(d.b));if(!el)return;el.scrollIntoView({behavior:"smooth",block:"center"});el.classList.remove("deep");void el.offsetWidth;el.classList.add("deep")},250);
 };
 addEventListener("hashchange",()=>{if(location.hash==="#plan"){openPlan();return}const h=parseHash();if(!h.c)return;if(h.k==="plan"){if(h.c!==cc){setCC(h.c);render()}openPlan();return}const d=findPerk(h.c,h.k);
@@ -850,7 +877,7 @@ $("pCal").addEventListener("click",()=>{
   const ymd=x=>x.getFullYear()+String(x.getMonth()+1).padStart(2,"0")+String(x.getDate()).padStart(2,"0");
   const nx=new Date(day);nx.setDate(nx.getDate()+1);
   const e=s=>String(s).replace(/\\/g,"\\\\").replace(/[;,]/g,m=>"\\"+m).replace(/\n/g,"\\n");
-  const url=SITE+"#"+cc+"/plan";
+  const url=ORIGIN+urlFor(cc,"plan");
   const desc="Sign up for these before your birthday month ("+MN[ME.m-1]+"):\n"+xs.map(x=>"• "+x.d.b+" (by "+fmt(x.due)+"): "+x.d.p).join("\n")+"\n\nYour checklist: "+url;
   const fold=l=>{let o="";while(l.length>73){o+=l.slice(0,73)+"\r\n ";l=l.slice(73)}return o+l};
   const ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Birthday perks//EN","CALSCALE:GREGORIAN","BEGIN:VEVENT","UID:bday-"+cc+"-"+ymd(day)+"-"+Date.now()+"@birthday-perks","DTSTAMP:"+new Date().toISOString().replace(/[-:]/g,"").slice(0,15)+"Z","DTSTART;VALUE=DATE:"+ymd(day),"DTEND;VALUE=DATE:"+ymd(nx),"SUMMARY:"+e("🎂 Sign up for birthday perks ("+xs.length+")"),"DESCRIPTION:"+e(desc),"URL:"+url,"BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:"+e("Sign up for birthday perks"),"TRIGGER:PT9H","END:VALARM","END:VEVENT","END:VCALENDAR"].map(fold).join("\r\n");

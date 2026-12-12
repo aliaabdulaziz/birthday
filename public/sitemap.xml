@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://birthdaylah.com/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-SG" href="https://birthdaylah.com/"/>
+    <xhtml:link rel="alternate" hreflang="en-MY" href="https://birthdaylah.com/my"/>
+  </url>
+  <url>
+    <loc>https://birthdaylah.com/my</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-SG" href="https://birthdaylah.com/"/>
+    <xhtml:link rel="alternate" hreflang="en-MY" href="https://birthdaylah.com/my"/>
+  </url>
+</urlset>
