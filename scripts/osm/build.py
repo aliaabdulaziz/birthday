@@ -1,5 +1,5 @@
 import json,re,sys,math,os
-M=json.load(open('os.path.join(os.path.dirname(__file__),'match.json')'))
+M=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'match.json')))
 # extra constraints per brand: allowed primary tag values, or stricter name regex
 ALLOW={"Golden Village":{"cinema"},"GSC Cinemas":{"cinema"},"IKEA Family":{"furniture"},"Holiday Inn Singapore Atrium":{"hotel"},
 "Furama Bukit Bintang":{"hotel"},"Dorsett Hotels":{"hotel"},"Red Box Karaoke":{"karaoke_box","karaoke","nightclub","bar","pub"},
