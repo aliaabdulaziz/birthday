@@ -97,7 +97,12 @@ dd{margin:0}
 .pop b{display:block;font-size:15.5px}.pop span{display:block;color:#6d4555;font-size:13px}.pop p{margin:6px 0 8px;color:#c8174f;font-weight:500}
 .pop .chip{min-height:34px;background:#fde3ea;color:#2a0a17}
 .leaflet-container a.leaflet-popup-close-button{width:28px;height:28px;font-size:22px}
-.tag.pinb{border:0;font:500 12.5px "DM Sans",sans-serif;color:var(--ink);cursor:pointer;background:#ffe9a8;color:#5a3d00}
+.pinb{display:inline-flex;align-items:center;gap:8px;margin-top:12px;font:700 14.5px "DM Sans",sans-serif;min-height:42px;padding:0 16px 0 12px;border-radius:999px;border:2px solid var(--rasp);background:none;color:var(--rasp);cursor:pointer}
+.pinb svg{width:18px;height:18px;flex:none}
+.pinb:hover{background:color-mix(in srgb,var(--rasp) 10%,transparent)}
+.pinb.on{background:var(--rasp);color:#fff}
+:root[data-theme=dark] .pinb:not(.on){color:#ff7aa2;border-color:#ff7aa2}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .pinb:not(.on){color:#ff7aa2;border-color:#ff7aa2}}
 .cp.flash{animation:fla 1.6s ease-out}
 @keyframes fla{0%,40%{box-shadow:0 0 0 4px var(--sun)}100%{box-shadow:0 1px 0 var(--line),0 0 0 1px var(--line)}}
 .nomapmsg{padding:14px;font-size:14px;color:var(--mut)}
@@ -555,8 +560,10 @@ document.querySelectorAll(".cc button").forEach(b=>b.setAttribute("aria-pressed"
 setup();base=[];focus=null;if(map)fitCC();};
 const utag=d=>d.u==="ahead"?`<span class="tag ah" title="${esc(d.ul||"")}">Join ahead${d.ul?": "+esc(d.ul):""}</span>`:d.u==="now"?`<span class="tag go">Can join this month${d.ul?": "+esc(d.ul):""}</span>`:d.u==="none"?'<span class="tag go">No sign-up needed</span>':'<span class="tag">Sign-up timing not stated</span>';
 const slug=b=>"cp-"+b.toLowerCase().replace(/[^a-z0-9]+/g,"-");
-const pinTag=d=>{if(!hasMap)return "";const n=(P[d.b]||[]).length;return n?`<button class="tag pinb" type="button" data-pin="${esc(d.b)}">📍 ${n} ${n>1?"places":"place"} on map</button>`:'<span class="tag">No map pin</span>'};
-const card=d=>`<article class="cp" id="${slug(d.b)}"><div class="top"><div class="cat"><span>${esc(C[d.c])}</span><span class="flag ${d.ok?"ok":""}">${d.ok?"Recently confirmed":"Check first"}</span></div><h3>${esc(d.b)}</h3><p class="perk">${esc(d.p)}</p><dl><dt>Claim</dt><dd>${esc(d.h)}</dd><dt>Catch</dt><dd>${esc(d.k)}</dd><dt>When</dt><dd>${esc(d.w)}</dd></dl><div class="tags">${d.f?'<span class="tag">Free to join</span>':'<span class="tag">Fee, top-up or eligibility</span>'}${d.n?'<span class="tag">No min spend</span>':'<span class="tag">Purchase needed</span>'}${utag(d)}${pinTag(d)}</div></div><div class="stub"><span>Source</span>${d.s.map(k=>`<a href="${esc(S[k][1])}" target="_blank" rel="noopener">${esc(S[k][0])}</a>`).join("")}</div></article>`;
+const PINSVG='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>';
+const pinTag=d=>(hasMap&&!(P[d.b]||[]).length)?'<span class="tag">No map pin</span>':"";
+const pinBtn=d=>{if(!hasMap)return "";const n=(P[d.b]||[]).length;if(!n)return "";const on=focus===d.b;return `<button class="pinb${on?" on":""}" type="button" data-pin="${esc(d.b)}" aria-pressed="${on}">${PINSVG}${on?"Back to all perks":n>1?`Show ${n} places on map`:"Show on map"}</button>`};
+const card=d=>`<article class="cp" id="${slug(d.b)}"><div class="top"><div class="cat"><span>${esc(C[d.c])}</span><span class="flag ${d.ok?"ok":""}">${d.ok?"Recently confirmed":"Check first"}</span></div><h3>${esc(d.b)}</h3><p class="perk">${esc(d.p)}</p><dl><dt>Claim</dt><dd>${esc(d.h)}</dd><dt>Catch</dt><dd>${esc(d.k)}</dd><dt>When</dt><dd>${esc(d.w)}</dd></dl><div class="tags">${d.f?'<span class="tag">Free to join</span>':'<span class="tag">Fee, top-up or eligibility</span>'}${d.n?'<span class="tag">No min spend</span>':'<span class="tag">Purchase needed</span>'}${utag(d)}${pinTag(d)}</div>${pinBtn(d)}</div><div class="stub"><span>Source</span>${d.s.map(k=>`<a href="${esc(S[k][1])}" target="_blank" rel="noopener">${esc(S[k][0])}</a>`).join("")}</div></article>`;
 const hasMap=typeof L!=="undefined"&&typeof L.markerClusterGroup==="function";
 const BOUNDS={sg:[[1.21,103.6],[1.47,104.04]],my:[[0.85,99.6],[7.4,119.3]]};
 let map=null,cl=null,showMap=true,base=[];
@@ -611,7 +618,7 @@ if(hasMap){
   $("map").addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(!b)return;const el=document.getElementById(slug(b.dataset.go));if(el){el.scrollIntoView({behavior:"smooth",block:"center"});el.classList.remove("flash");void el.offsetWidth;el.classList.add("flash")}});
   const clearFocus=()=>{if(!focus)return;focus=null;setFocusUI();drawPins();list()};
   $("focusClear").addEventListener("click",()=>{clearFocus();fitCC()});
-  $("grid").addEventListener("click",e=>{const b=e.target.closest("[data-pin]");if(!b)return;const pts=(P[b.dataset.pin]||[]).map(x=>[x[0],x[1]]);if(!pts.length)return;if(!showMap)setShow(true);focus=b.dataset.pin;setFocusUI();drawPins();list();map.fitBounds(L.latLngBounds(pts).pad(.15),{maxZoom:16});scrollTo({top:$("lay").getBoundingClientRect().top+scrollY-document.querySelector(".bar").offsetHeight-12,behavior:"smooth"})});
+  $("grid").addEventListener("click",e=>{const b=e.target.closest("[data-pin]");if(!b)return;const pts=(P[b.dataset.pin]||[]).map(x=>[x[0],x[1]]);if(!pts.length)return;if(focus===b.dataset.pin){clearFocus();fitCC();return}if(!showMap)setShow(true);focus=b.dataset.pin;setFocusUI();drawPins();list();map.fitBounds(L.latLngBounds(pts).pad(.15),{maxZoom:16});scrollTo({top:$("lay").getBoundingClientRect().top+scrollY-document.querySelector(".bar").offsetHeight-12,behavior:"smooth"})});
 }else{
   $("map").outerHTML='<p class="nomapmsg">The map could not load here, so all perks are listed.</p>';$("mapReset").hidden=true;$("mapHide").hidden=true;$("maphint").hidden=true;$("anyLab").hidden=true;
 }
