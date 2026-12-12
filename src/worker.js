@@ -42,7 +42,9 @@ const configured = (env) => !!(env.TURNSTILE_SITEKEY && env.TURNSTILE_SECRET && 
 
 async function handleReport(request, env) {
   if (request.method === "GET") {
-    return json({ enabled: configured(env), siteKey: configured(env) ? env.TURNSTILE_SITEKEY : null });
+    // Names only (never values), so a missing setting is easy to spot.
+    const missing = ["GITHUB_REPO", "TURNSTILE_SITEKEY", "TURNSTILE_SECRET", "GITHUB_TOKEN"].filter((k) => !env[k]);
+    return json({ enabled: !missing.length, siteKey: missing.length ? null : env.TURNSTILE_SITEKEY, missing });
   }
   if (request.method !== "POST") return json({ error: "Method not allowed" }, 405);
   if (!configured(env)) return json({ error: "Reports are not set up yet." }, 503);
