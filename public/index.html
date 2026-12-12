@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Birthday perks: Singapore & Malaysia</title>
+<meta name="claude:search" content="A searchable directory of birthday freebies, discounts and member rewards in Singapore and Malaysia, with a switch between the two countries, from cafés and buffets to attractions, retail, beauty and bank cards. Filter by category, search by brand, and keep only perks with free sign-up or no minimum spend. Each perk lists what you get, how to claim it, the conditions and a source link. Styled like a festive coupon book.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, but useful: a coupon book you actually take to the counter
+   IDEA a strip of tear-off birthday coupons, each with a perforated stub holding its source
+   PICTURE raspberry band with a drawn cake, candles and confetti; the coupon list is the content
+   COLOUR raspberry #c8174f band, white coupons, sunshine #ffc93c accent, ink #2a0a17
+   TYPE Shrikhand display + DM Sans text
+   LAYOUT laptop: title and stats left, cake right in one band, then sticky filters, coupon grid; phone: title, cake, filters, single column */
+:root{color-scheme:light dark;--bg:light-dark(#fff6f8,#1a0710);--ink:light-dark(#2a0a17,#fbe9ef);--mut:light-dark(#6d4555,#c9a3b1);--card:light-dark(#ffffff,#2a0f1b);--line:light-dark(#f0cfd9,#4a2132);--rasp:#c8174f;--sun:#ffc93c;--chip:light-dark(#fde3ea,#3a1525)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:150px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:var(--rasp);color:#fff;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:center}
+h1{font:400 clamp(36px,5.4vw,58px)/1.05 Shrikhand,Georgia,serif;margin:0 0 12px;letter-spacing:-.01em;text-wrap:balance}
+.lede{max-width:56ch;margin:0 0 18px;font-size:17px;color:#ffe6ee}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:10px;max-width:560px}
+.stat{background:rgba(0,0,0,.16);border-radius:12px;padding:10px 14px}
+.stat b{display:block;font:400 30px/1.1 Shrikhand,Georgia,serif;color:var(--sun)}
+.stat span{font-size:14px;color:#ffe6ee}
+.cc{display:inline-flex;background:rgba(0,0,0,.2);border-radius:999px;padding:4px;gap:4px;margin:0 0 14px}
+.cc button{font:700 14px "DM Sans",sans-serif;border:0;border-radius:999px;padding:0 16px;min-height:40px;background:none;color:#ffe6ee;cursor:pointer}
+.cc button[aria-pressed=true]{background:var(--sun);color:#2a0a17}
+.note{margin:16px 0 0;font-size:14px;color:#ffd5e1}
+.cake{height:280px;position:relative}
+.cake svg{position:absolute;inset:0;width:100%;height:100%}
+.flame{transform-origin:50% 100%;animation:fl 1.6s ease-in-out infinite alternate}
+@keyframes fl{from{transform:scaleY(1) rotate(-3deg)}to{transform:scaleY(1.15) rotate(3deg)}}
+@media(prefers-reduced-motion:reduce){.flame{animation:none}}
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:12px max(5vw,16px)}
+.bar .wrap{display:flex;flex-direction:column;gap:10px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#q{flex:1 1 260px;font:16px "DM Sans",sans-serif;padding:11px 14px;border:2px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);min-height:44px}
+#q:focus,button:focus-visible,label:focus-within{outline:3px solid var(--sun);outline-offset:2px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;scrollbar-width:thin}
+.chip{flex:none;font:500 14px "DM Sans",sans-serif;border:0;border-radius:999px;padding:0 14px;min-height:40px;background:var(--chip);color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--rasp);color:#fff}
+.chip i{font-style:normal;opacity:.7;margin-left:4px}
+.tog{display:inline-flex;align-items:center;gap:8px;font-size:14px;padding:0 12px;min-height:40px;border-radius:999px;border:2px solid var(--line);cursor:pointer;user-select:none;white-space:nowrap}
+.tog input{width:18px;height:18px;accent-color:var(--rasp);margin:0}
+.count{font-size:14px;color:var(--mut);margin-left:auto}
+main.band{padding-top:24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:18px}
+.cp{background:var(--card);border-radius:14px;display:flex;flex-direction:column;box-shadow:0 1px 0 var(--line),0 0 0 1px var(--line);position:relative}
+.cp .top{padding:16px 18px 14px;flex:1}
+.cat{font-size:13px;color:var(--mut);display:flex;justify-content:space-between;gap:8px;align-items:center}
+.flag{font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:#fff1c7;color:#6b4a00;white-space:nowrap}
+.flag.ok{background:#dff5e6;color:#145c2e}
+.cp h3{margin:4px 0 4px;font-size:20px;line-height:1.2}
+.perk{font-size:17px;font-weight:500;margin:0 0 10px;color:var(--rasp)}
+:root[data-theme=dark] .perk{color:#ff7aa2}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .perk{color:#ff7aa2}}
+dl{margin:0;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 10px;font-size:14.5px}
+dt{color:var(--mut);font-weight:500}
+dd{margin:0}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tag{font-size:12.5px;padding:2px 8px;border-radius:6px;background:var(--chip)}
+.stub{border-top:2px dashed var(--line);padding:10px 18px 12px;font-size:13.5px;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;position:relative}
+.stub::before,.stub::after{content:"";position:absolute;top:-9px;width:16px;height:16px;border-radius:50%;background:var(--bg)}
+.stub::before{left:-8px}.stub::after{right:-8px}
+.stub a{font-weight:500;text-underline-offset:2px}
+.stub span{color:var(--mut)}
+.star{position:absolute;top:10px;right:10px;width:36px;height:36px;border:0;background:none;cursor:pointer;font-size:20px;color:var(--mut);display:none}
+.empty{text-align:center;padding:48px 16px;color:var(--mut)}
+.empty button{margin-top:10px}
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px;margin-top:8px}
+.tips div{background:var(--chip);border-radius:14px;padding:16px 18px}
+.tips h3{margin:0 0 4px;font-size:17px}
+.tips p{margin:0;font-size:15px}
+h2{font:400 30px/1.1 Shrikhand,Georgia,serif;margin:0 0 14px}
+footer{background:var(--rasp);color:#ffe6ee;font-size:14px}
+footer a{color:#fff}
+footer p{margin:0 0 8px;max-width:80ch}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.cake{height:200px;order:2}.hero .txt{order:1}.stats{order:3}}
+@media(max-width:600px){.count{margin-left:0;width:100%}dl{grid-template-columns:minmax(0,1fr)}dt{margin-top:4px}}
+</style>
+</head>
+<body>
+<header class="hero band">
+  <div class="wrap">
+    <div class="txt">
+      <div class="cc" role="group" aria-label="Country"><button data-cc="sg" aria-pressed="true">Singapore</button><button data-cc="my" aria-pressed="false">Malaysia</button></div>
+      <h1 id="h1">Singapore birthday perks</h1>
+      <p class="lede">Free cakes, drinks, buffets, park entry and vouchers you can claim in your birthday month, with how to claim each one and where the info came from.</p>
+      <div class="stats" id="stats"></div>
+      <p class="note"><span id="checked">Last checked 11 December 2026.</span> Perks change often, so confirm with the brand before you go.</p>
+    </div>
+    <div class="cake" aria-hidden="true">
+      <svg viewBox="0 0 400 280" preserveAspectRatio="xMidYMax meet" id="cakeSvg">
+        <g id="confetti"></g>
+        <ellipse cx="200" cy="262" rx="150" ry="14" fill="#000" opacity=".18"/>
+        <ellipse cx="200" cy="252" rx="150" ry="18" fill="#fff"/>
+        <rect x="80" y="170" width="240" height="80" rx="10" fill="#ffd2df"/>
+        <rect x="80" y="170" width="120" height="80" fill="#ffe3eb"/>
+        <path d="M80 182 q20 22 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 V170 H80z" fill="#fff"/>
+        <rect x="80" y="222" width="240" height="10" fill="#ffc93c"/>
+        <rect x="110" y="112" width="180" height="62" rx="10" fill="#ff6f97"/>
+        <rect x="110" y="112" width="90" height="62" fill="#ff86a8"/>
+        <path d="M110 122 q15 18 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 V112 H110z" fill="#fff"/>
+        <g id="candles"></g>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<div class="bar">
+  <div class="wrap">
+    <div class="row">
+      <input id="q" type="search" placeholder="Search a brand or perk, e.g. buffet, cake, Starbucks" aria-label="Search perks">
+      <label class="tog"><input type="checkbox" id="fFree"> Free to join</label>
+      <label class="tog"><input type="checkbox" id="fNoMin"> No minimum spend</label>
+      <label class="tog"><input type="checkbox" id="fOk"> Recently confirmed</label>
+      <span class="count" id="count"></span>
+    </div>
+    <div class="chips" id="chips" role="toolbar" aria-label="Categories"></div>
+  </div>
+</div>
+
+<main class="band">
+  <div class="wrap">
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty" hidden>No perks match. <br><button class="chip" id="reset">Clear filters</button></div>
+  </div>
+</main>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <h2>Before your birthday month</h2>
+    <div class="tips" id="tips">
+      <div><h3>Sign up early</h3><p>Many programmes need your birth date on file before the month starts, or a first purchase beforehand (Starbucks, Boost, Plain Vanilla, Gelatissimo, Yo-Chi).</p></div>
+      <div><h3>Bring photo ID</h3><p>Expect to show NRIC, passport or another ID with your birth date, and the member card or app.</p></div>
+      <div><h3>Watch the window</h3><p>Most perks run the whole birthday month, but some are birthday-day only (Swensen's), birthday ±1 day (Ikkousha) or ±14 days (Boost).</p></div>
+      <div><h3>Read the catch</h3><p>Group buffets need paying friends, vouchers have minimum spends, and a few programmes charge a joining fee. The labels on each coupon flag these.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <p id="foot">Compiled from brand pages and Singapore deal roundups published in 2026. Each coupon links its source and the date that source was last updated. "Recently confirmed" means a brand page or at least one roundup updated from October 2026 onward; "Check first" means the only source is older or sources disagree.</p>
+    <p>Not affiliated with any brand. Terms, amounts and tiers can change without notice.</p>
+  </div>
+</footer>
+
+<script>
+{
+const S_SG={
+ms:["MoneySmart, Nov 2026","https://blog.moneysmart.sg/budgeting/birthday-treats-singapore/"],
+tsl:["TheSmartLocal, Oct 2026","https://thesmartlocal.com/read/birthday-deals-freebies-singapore/"],
+ml:["MissLobang, Nov 2026","https://www.misslobang.com/article/birthday-freebies-singapore-2026"],
+ww:["Women's Weekly, Jul 2026","https://www.womensweekly.com.sg/en/shopping/birthday-freebies-deals-singapore"],
+hw:["Her World, Feb 2026","https://www.herworld.com/life/where-to-celebrate-birthday-singapore"],
+cg:["ConfirmGood, Nov 2026","https://confirmgood.com/post/15-birthday-treats-singapore-2026/"],
+hc:["Honeycombers, Jan 2026","https://thehoneycombers.com/singapore/birthday-deals-freebies-singapore/"],
+bk:["Kido, Mar 2026","https://www.bykido.com/blogs/guides-and-reviews-singapore/9-birthday-freebies-for-you-to-enjoy-with-your-little-ones"],
+tslm:["TheSmartLocal memberships, Oct 2026","https://thesmartlocal.com/read/free-loyalty-memberships-singapore/"],
+man:["Mandai WildPass (official)","https://www.mandai.com/en/wildpass.html"],
+uobl:["UOB Lady's Card (official)","https://www.uob.com.sg/personal/cards/rewards/ladys-card/ladys-birthdays.page"],
+uobp:["UOB Privilege Banking (official)","https://www.uob.com.sg/privilegebanking/exclusive-privileges/birthday-deals.page"],
+sc:["Standard Chartered (official)","https://www.sc.com/sg/promotions/birthdaytreats/"],
+msn:["Mothership-style report, 2020","https://mustsharenews.com/universal-studios-birthday/"]
+};
+const C={drink:"Cafés & drinks",sweet:"Desserts & bakeries",fast:"Fast food",dine:"Restaurants & buffets",fun:"Attractions & fun",shop:"Retail & shopping",beauty:"Beauty",bank:"Banks & cards",hotel:"Hotels & bars"};
+/* b brand, c cat, p perk, h how to claim, k conditions, w window, f free to join (1/0), n no min spend (1/0), ok recently confirmed, s sources */
+const D_SG=[
+{b:"Starbucks",c:"drink",p:"Free cake slice with a handcrafted drink; Gold members also get a free drink",h:"Starbucks Rewards (free app). Birth date must be on your account before the month starts.",k:"Drink purchase needed for the cake; not bottled drinks or beans. Double Stars on first birthday-month purchase.",w:"Birthday month",f:1,n:0,ok:1,s:["ml","ms"]},
+{b:"%Arabica",c:"drink",p:"Free drink, any size",h:"Free %Arabica membership (Eber app).",k:"No purchase needed.",w:"Birthday month",f:1,n:1,ok:1,s:["ms","tsl"]},
+{b:"KOI Thé",c:"drink",p:"Free medium drink (up to 3 for higher tiers)",h:"KOIThélicious membership with a KOI card.",k:"Card needs a $10 top-up; Gold tier ($300 spend) gets more drinks.",w:"Birthday month",f:0,n:1,ok:1,s:["ms","hc"]},
+{b:"LiHO",c:"drink",p:"Free medium drink; Gold and Premium tiers get up to 3 medium + 2 large",h:"Free membership in the LiHO Tea SG app.",k:"Number of drinks depends on tier.",w:"Birthday month",f:1,n:1,ok:1,s:["tsl","ms"]},
+{b:"Boost Juice",c:"drink",p:"Free Birthday Boost, any drink, no price cap",h:"VIBE Club card in the app, plus NRIC or passport in store.",k:"Account needs at least 1 point (one full-price drink bought earlier). Not at Jewel Changi or Changi T2.",w:"14 days before to 14 days after birthday",f:1,n:1,ok:1,s:["ml","tsl"]},
+{b:"Mr. Coconut",c:"drink",p:"Free drink, ice cream or yoghurt (2 items for Super Coconut tier)",h:"Free membership; show it and proof of birthday at the counter.",k:"No minimum spend.",w:"Birthday month",f:1,n:1,ok:1,s:["tsl","hc"]},
+{b:"Luckin Coffee",c:"drink",p:"$8 e-voucher or 50% off a drink",h:"Luckin app with your date of birth registered.",k:"Reports differ on the exact reward; check the app near your birthday.",w:"Birthday month",f:1,n:1,ok:1,s:["cg","hc"]},
+{b:"Tim Hortons",c:"drink",p:"Free Maple Glaze Donut with any purchase; Gold also gets 2 regular Iced Capps",h:"Tims Rewards in the Tim Hortons SG app; redeem in store.",k:"Red tier needs a purchase; mug and tumbler discounts by tier.",w:"Birthday month",f:1,n:0,ok:1,s:["ml"]},
+{b:"Coffee Bean & Tea Leaf",c:"drink",p:"Birthday treat in the app (bonus points or a free drink)",h:"CoffeeBean SG Rewards e-card, check Rewards in week one of the month.",k:"Needs a $10 e-card top-up. Excludes Changi Airport stores and Beanstro MBS.",w:"Birthday month",f:0,n:1,ok:1,s:["ml"]},
+{b:"PlayMade",c:"drink",p:"Free birthday drink",h:"Register your birthday in the PlayMade app.",k:"Check the app for the voucher.",w:"Birthday month",f:1,n:1,ok:1,s:["tslm","bk"]},
+{b:"CocoCane",c:"drink",p:"Free drink and ice cream",h:"CocoCane membership.",k:"No minimum spend.",w:"Birthday month",f:1,n:1,ok:1,s:["tslm","cg"]},
+{b:"I Love Taimei",c:"drink",p:"$2 off $10 (Standard) or a free medium milk tea + mystery item (Premium)",h:"I Love Taimei membership.",k:"Premium tier needs over $250 spend a year.",w:"Birthday month",f:1,n:0,ok:1,s:["cg"]},
+{b:"Hoshino Coffee",c:"drink",p:"Free cake slice with $10 spend, plus 20% off with $60 spend",h:"Free Hoshino membership; show card and proof of birth date.",k:"Sources differ on the discount (15% or 20%).",w:"Birthday month",f:1,n:0,ok:1,s:["tsl","cg"]},
+{b:"Swensen's",c:"sweet",p:"Free Firehouse Happy Birthday Sundae, plus 20% off ice cream cakes",h:"Cool Rewards via the Swensen's Telegram chatbot; show NRIC and eMembership card.",k:"Dine-in, on your actual birthday only. Ages 13+.",w:"Birthday itself",f:1,n:1,ok:1,s:["ml","ms"]},
+{b:"Yo-Chi",c:"sweet",p:"$10 voucher, no minimum spend",h:"Free Chi Club in the Yo-Chi app with birth date.",k:"Activate at least 24 hours before your birthday. In-store only, ID checked.",w:"14 days from birthday",f:1,n:1,ok:1,s:["tslm","ms"]},
+{b:"Gelatissimo",c:"sweet",p:"Free single scoop",h:"Club Gelato app.",k:"Needs a purchase over $5 in the previous 12 months (not same day). Ages 16+.",w:"30 days from birthday",f:1,n:1,ok:1,s:["tsl","tslm"]},
+{b:"Famous Amos",c:"sweet",p:"Free Cookie Gift (Tier 1 flavours)",h:"Free Cookie Club account; show ID in store.",k:"Minimum $5 spend.",w:"Birthday month",f:1,n:0,ok:1,s:["ms","tsl"]},
+{b:"Plain Vanilla",c:"sweet",p:"Free cake slice",h:"Join PV Rewards Club before the month.",k:"Needs one prior transaction. Reward lands on day 1 of birthday month.",w:"31 days",f:1,n:1,ok:1,s:["tsl"]},
+{b:"Beard Papa's",c:"sweet",p:"3 free custard cream puffs (6 for higher tier)",h:"Cream Puff Squad membership.",k:"Tier decides the number of puffs.",w:"Birthday month",f:1,n:1,ok:0,s:["bk"]},
+{b:"Paris Baguette",c:"sweet",p:"Free sliced cake with $10 spend; Gold gets pudding + cake with no minimum",h:"Paris Baguette rewards membership.",k:"Gold tier needs $350 yearly spend. 1.5x points on first birthday-month purchase.",w:"Birthday month",f:1,n:0,ok:1,s:["cg","hc"]},
+{b:"Polar Puffs & Cakes",c:"sweet",p:"10–20% off whole cakes",h:"Polaris+ membership.",k:"10% Member, 15% Regular, 20% Prestige. Online and in-store.",w:"Birthday month",f:1,n:1,ok:1,s:["cg"]},
+{b:"Cedele",c:"sweet",p:"Free cake slice with any in-store drink, plus 15% off online vouchers ($80 min)",h:"Free Basic membership; rewards land on day 1 of the month.",k:"One-time use; drink purchase needed.",w:"Birthday month",f:1,n:0,ok:1,s:["tsl","ww"]},
+{b:"Cat & The Fiddle",c:"sweet",p:"Birthday vouchers: free cake slice, free coffee or tea, discounts",h:"Furriends Club loyalty page, Rewards then Discover.",k:"One-time $50 lifetime membership fee. Birth date can't be changed.",w:"Birthday month",f:0,n:1,ok:1,s:["ww","hw"]},
+{b:"TCCG Rewards+",c:"sweet",p:"Free cake slice e-voucher plus 20–30% rebate on first birthday-month transaction",h:"TCCG Rewards+ membership.",k:"Rebate rate by tier. Airport outlets excluded.",w:"Birthday month",f:1,n:1,ok:1,s:["tslm"]},
+{b:"Venchi",c:"sweet",p:"Birthday discount",h:"V-CLUB membership with birthday registered in advance.",k:"Amount not published.",w:"Birthday month",f:1,n:1,ok:0,s:["cg"]},
+{b:"McDonald's",c:"fast",p:"Free 20-piece McNuggets (or Happy Sharing Box B)",h:"Add birthday in the McDonald's app under My Account.",k:"Minimum $12 spend; in store or McDelivery. Once per user.",w:"Birthday month",f:1,n:0,ok:1,s:["ml","ms"]},
+{b:"KFC",c:"fast",p:"6 pieces of chicken for $10",h:"Coupon in the KFC Singapore app.",k:"Once; dine-in, takeaway or delivery.",w:"Birthday month",f:1,n:0,ok:1,s:["cg"]},
+{b:"Burger King",c:"fast",p:"2x Crowns plus a free item on your birthday",h:"Royal Perks membership.",k:"Varies by outlet.",w:"Birthday month",f:1,n:1,ok:1,s:["cg"]},
+{b:"Suki-Ya",c:"dine",p:"Free regular buffet for the birthday person",h:"Show photo ID with birth date before seating.",k:"Group of at least 4 adults (3 paying). Mon–Thu, excluding PH and eves. Not Premium buffet.",w:"Birthday month",f:1,n:0,ok:1,s:["ml","ms"]},
+{b:"Shin Minori",c:"dine",p:"Free Omizu à la carte lunch buffet (usually $69.90++)",h:"Free Shin Minori Friends membership.",k:"Sources differ: one or two paying adults needed. Mon–Thu, excluding PH. Sake or sushi cake at dinner.",w:"Birthday month",f:1,n:0,ok:1,s:["tsl","ms"]},
+{b:"COCA",c:"dine",p:"50% off Signature Buffet plus a free Chef's Special",h:"COCA membership; pay with COCA wallet.",k:"Not on Chinese New Year eve.",w:"Birthday month",f:1,n:0,ok:1,s:["tsl","ms"]},
+{b:"Lawry's The Prime Rib",c:"dine",p:"Free dessert and photo, 50% off 2nd main, free 3rd main",h:"Free Privilege Circle membership; bring ID.",k:"Not in December or on blackout dates. Adults only.",w:"Birthday month (not December)",f:1,n:0,ok:1,s:["tsl","ww"]},
+{b:"Haidilao",c:"dine",p:"Free fruit platter or cake and a birthday song; members get $20 vouchers ($100 min)",h:"Tell staff when you book or arrive. Vouchers need birthday on your member profile.",k:"Voucher count by tier (1 to 3).",w:"Day you dine; vouchers in birthday month",f:1,n:1,ok:1,s:["ms","hc"]},
+{b:"Ikkousha Hakata Ramen",c:"dine",p:"Free gyoza, one per year of age",h:"Bring NRIC. Chijmes, Tanjong Pagar or online store.",k:"At least 4 ramen bowls ordered.",w:"Birthday ±1 day",f:1,n:0,ok:1,s:["tsl","ww"]},
+{b:"Cajun on Wheels",c:"dine",p:"Free lobster with the Olympian Bucket ($254)",h:"Book ahead, say 'birthday lobster', show photo ID.",k:"Plaza Singapura only, one per celebrant, while stocks last.",w:"Birthday month",f:1,n:0,ok:1,s:["tsl","ww"]},
+{b:"The Boiler",c:"dine",p:"Free Boston lobster with a Bombdiggity Bag",h:"Reserve and mention your birthday; celebrant present with photo ID. Delivery uses code BDAY with free membership.",k:"One per celebrant, while stocks last.",w:"Birthday month",f:1,n:0,ok:1,s:["ww","bk"]},
+{b:"Tanuki Raw",c:"dine",p:"Free salmon sashimi, one slice per year of age (max 40)",h:"Reserve 24 hours ahead, note 'BIRTHDAY SASHIMI PROMO'.",k:"Requires a full-price bottle of wine or 720ml sake. Mon–Thu, Orchard Central.",w:"Birthday month",f:1,n:0,ok:1,s:["tsl","ww"]},
+{b:"Brotzeit",c:"dine",p:"Free birthday cake; higher tiers add beer or house wine",h:"Free Stammtisch membership in the app.",k:"$25 minimum spend. Red tier ($500/yr) and Gold ($1,000/yr) add drinks.",w:"Birthday month",f:1,n:0,ok:1,s:["tsl","tslm"]},
+{b:"Harry's",c:"dine",p:"$50 voucher with $100 spend (Gold: up to $100)",h:"Free membership via the Harry's SG app.",k:"Excludes Changi Airport.",w:"Birthday",f:1,n:0,ok:1,s:["tsl","ms"]},
+{b:"BreadTalk Group Rewards",c:"dine",p:"Up to $20 in eVouchers across BreadTalk, Toast Box, Din Tai Fung, Food Republic and more",h:"Free membership; buy or link at least one member card.",k:"Birth date can't be edited. Vouchers credited on day 1, valid that month.",w:"Birthday month",f:1,n:1,ok:1,s:["ml","ms"]},
+{b:"Spizza",c:"dine",p:"$20 voucher with $40 spend",h:"Free Spizza for Friends membership or app.",k:"Excludes GST and delivery fees.",w:"Within 30 days of birthday month",f:1,n:0,ok:1,s:["tsl","ms"]},
+{b:"Jumbo Group",c:"dine",p:"$100 Jumbo Seafood + $100 Zui Teochew + $20 Ng Ah Sio vouchers",h:"Jumbo Rewards membership.",k:"$20 sign-up fee. Minimum spends ($200 / $200 / $40). Sign-ups within 2 weeks of birthday don't qualify.",w:"From 14 days before birthday",f:0,n:0,ok:1,s:["tsl","bk"]},
+{b:"Seoul Garden",c:"dine",p:"Birthday voucher ($20 off with minimum spend)",h:"Seoul Garden membership or CapitaStar offer.",k:"Amount and minimum spend differ by source; check with outlet.",w:"Birthday month",f:1,n:0,ok:0,s:["ms","tslm"]},
+{b:"Beauty in The Pot",c:"dine",p:"Free birthday cake slice",h:"Book online and tell staff in advance.",k:"Flavour varies by outlet.",w:"Day you dine",f:1,n:1,ok:1,s:["tsl","ww"]},
+{b:"Meow BBQ",c:"dine",p:"40% off meats and sides",h:"Sign up at the outlet.",k:"No minimum spend.",w:"Birthday month",f:1,n:1,ok:1,s:["tsl"]},
+{b:"Paradise Group",c:"dine",p:"$50 e-voucher with $100 spend",h:"Paradise Gourmet Rewards, Silver or Gold tier.",k:"Needs Silver tier or higher.",w:"Birthday month",f:1,n:0,ok:1,s:["ms","hc"]},
+{b:"Genki Sushi",c:"dine",p:"Birthday discount (reported as 20% off)",h:"Genki app; Club or Premium tier.",k:"Club needs $68 spend in 62 days. Rate not published by Genki.",w:"Birthday month",f:1,n:1,ok:0,s:["ml","hc"]},
+{b:"The Soup Spoon",c:"dine",p:"$5 off with $15 spend",h:"Souperholic membership e-voucher.",k:"Minimum $15 spend.",w:"Birthday month",f:1,n:0,ok:0,s:["hc"]},
+{b:"Kingdom Food Group",c:"dine",p:"Dine free at I'm Kim Korean BBQ or GoroGoro",h:"Free membership; show ID.",k:"At least 3 paying guests. Lunch daily, dinner Sun–Thu.",w:"Birthday month",f:1,n:0,ok:0,s:["hw","bk"]},
+{b:"Rocku Yakiniku",c:"dine",p:"Free regular buffet",h:"Show ID with your birthday.",k:"3 paying diners. Sun–Thu, excluding PH.",w:"Birthday month",f:1,n:0,ok:0,s:["hw"]},
+{b:"Suki-Suki Hotpot",c:"dine",p:"Free buffet for the birthday person",h:"Show ID with birth date.",k:"One paying adult. Mon–Thu, HomeTeam NS Khatib.",w:"Birthday month",f:1,n:0,ok:0,s:["ww","hw"]},
+{b:"Marché Mövenpick",c:"dine",p:"Free birthday dessert with any purchase",h:"Free Marché Rewards membership.",k:"313@Somerset, Suntec City, VivoCity.",w:"Birthday month",f:1,n:0,ok:0,s:["ww"]},
+{b:"Holiday Inn Singapore Atrium",c:"hotel",p:"Free cake slice, longevity bun, or a house pour at Atrium Bar 317",h:"Email or call to reserve; no membership.",k:"Longevity bun needs à la carte order and 3 days' notice. House pour with purchase.",w:"Birthday month",f:1,n:0,ok:0,s:["ww","bk"]},
+{b:"Mandai Wildlife Reserve",c:"fun",p:"Free entry to Singapore Zoo, Bird Paradise, River Wonders or Rainforest Wild Asia",h:"Free WildPass (Singpass sign-up for locals). Buy on-site and collect a birthday badge at Guest Services.",k:"Must come with a full-paying adult at standard local rate. Onsite tickets only. Night Safari excluded.",w:"Birthday month",f:1,n:0,ok:1,s:["man","cg"]},
+{b:"Universal Studios Singapore",c:"fun",p:"Free popcorn or ice cream, a pin, and 15% off retail and selected F&B",h:"Show photo ID at Guest Services after entering.",k:"Park admission still needed. One-time discount. Last widely reported in 2020.",w:"Birthday month",f:1,n:1,ok:0,s:["ms","msn"]},
+{b:"Timezone",c:"fun",p:"$10 game credits ($20 Gold, $50 Platinum)",h:"Timezone card or Fun App.",k:"Welcome Card costs $10.",w:"Birthday month",f:0,n:1,ok:1,s:["tsl","ms"]},
+{b:"Golden Village",c:"fun",p:"Free dessert at Gold Class lounge",h:"GV Movie Club eCard in the iGV app plus NRIC.",k:"With a main or 'Pick 3' order. Not GV Funan Gold Class Express.",w:"Birthday month",f:1,n:0,ok:1,s:["ms","ww"]},
+{b:"Wild Wild Wet",c:"fun",p:"Free day pass for a friend",h:"Wild & Wet Premium membership.",k:"Premium membership is paid.",w:"Check with park",f:0,n:1,ok:0,s:["bk","ms"]},
+{b:"Uniqlo",c:"shop",p:"$5 off",h:"Free UNIQLO account or app.",k:"Minimum $50 spend (some sources say $60).",w:"Birthday month",f:1,n:0,ok:1,s:["tsl","hc"]},
+{b:"MUJI",c:"shop",p:"10% off clothes and household items, plus $2 off a Café&Meal set",h:"MUJI passport app with birth date entered beforehand.",k:"$10 minimum spend; regular-priced items. Coupon issued on the 10th.",w:"Birthday month",f:1,n:0,ok:1,s:["tsl","ms"]},
+{b:"Don Don Donki",c:"shop",p:"$5 off",h:"DONKI app, under My Coupons.",k:"Minimum $20 spend.",w:"Birthday month",f:1,n:0,ok:1,s:["ml","tsl"]},
+{b:"Cotton On & Co.",c:"shop",p:"$5 voucher (Cotton On, Body, Kids, Rubi, Typo)",h:"Free Perks programme with birth date on profile.",k:"Reported $20 minimum spend.",w:"1 month",f:1,n:0,ok:1,s:["tsl","hc"]},
+{b:"H&M",c:"shop",p:"15% off one item",h:"H&M membership account; in store or online.",k:"One selected item.",w:"Birthday month",f:1,n:1,ok:1,s:["cg"]},
+{b:"IKEA Family",c:"shop",p:"3x points on your first purchase",h:"Sign up at IKEA Family.",k:"Singapore residents 18+.",w:"Birthday month",f:1,n:1,ok:1,s:["tslm"]},
+{b:"CapitaStar",c:"shop",p:"3x STAR$ on first eCapitaVoucher buy, plus mall retailer deals",h:"CapitaStar app.",k:"$10 minimum eCapitaVoucher spend. Retailer deals vary.",w:"Birthday month",f:1,n:0,ok:1,s:["tslm"]},
+{b:"Lovet",c:"shop",p:"15% off first online order",h:"Lovet Loyalty Program.",k:"Online only.",w:"Birthday month",f:1,n:1,ok:1,s:["cg","hc"]},
+{b:"Sephora",c:"beauty",p:"Birthday gift and 2x points; Black adds a brow service, Gold adds a facial",h:"Free Beauty Pass.",k:"Black needs $300 and Gold $1,500 spend in 12 months.",w:"Birthday month",f:1,n:1,ok:1,s:["tslm","ms"]},
+{b:"The Body Shop",c:"beauty",p:"25% off one receipt",h:"Love Your Body Club membership.",k:"No minimum spend.",w:"Birthday month",f:1,n:1,ok:1,s:["tsl","ms"]},
+{b:"Innisfree",c:"beauty",p:"Double points; Premium and VIP get a 20% voucher and Birthday Kit",h:"Innisfree membership.",k:"Higher-tier perks shown in store.",w:"Birthday month",f:1,n:1,ok:1,s:["tsl"]},
+{b:"Clinique",c:"beauty",p:"Free skincare gift",h:"Clinique Smart Rewards.",k:"Minimum $45 spend. Gift varies yearly.",w:"Birthday month",f:1,n:0,ok:1,s:["tsl"]},
+{b:"UOB Lady's Card",c:"bank",p:"Birthday spa, facial and beauty deals (e.g. NARS 2-piece gift with $80 spend)",h:"Pay with your UOB Lady's Card; bring ID; book ahead.",k:"Many are first-visit only; ages 18–23+. Most valid to 31 Dec 2026.",w:"Birthday month (some longer)",f:0,n:0,ok:1,s:["uobl"]},
+{b:"UOB Privilege Banking",c:"bank",p:"Birthday dining, spa and retail deals (e.g. free wine at 1855 The Bottle Shop)",h:"Show Privilege Banking e-card in UOB TMRW; pay with UOB card.",k:"Privilege Banking clients only. Most valid to 30 Dec 2026.",w:"Birthday month",f:0,n:0,ok:1,s:["uobp"]},
+{b:"Standard Chartered Priority",c:"bank",p:"LifeSpa treatment from $28 (free for Priority Private)",h:"Standard Chartered Priority Banking.",k:"Priority clients only.",w:"Birthday month and the month after",f:0,n:0,ok:1,s:["sc"]}
+];
+const S_MY={
+rb:["redBus attractions guide, Dec 2026","https://www.redbus.my/travel-guide/november-birthday-free-entry-to-attractions-in-malaysia/"],
+eos:["EverydayOnSales, Nov 2026","https://www.everydayonsales.com/951852/1-30-november-2026-malaysia-november-birthday-freebies-promotions-free-drinks-coffee-ice-cream-doughnuts-food-fun-experiences-at-participating-outlets-nationwide/"],
+e24:["EverydayOnSales emart24, Nov 2026","https://www.everydayonsales.com/950908/1-november-2026-onwards-emart24-malaysia-free-birthday-soft-serve-cone-promotion-for-november-babies-redeem-your-birthday-treat-via-the-emart24-app/"],
+bpm:["BirthdayPerks.my, Nov 2026","https://birthdayperks.my/birthday-freebies-malaysia"],
+rp:["RinggitPlus, Aug 2026","https://ringgitplus.com/en/blog/the-experts-corner/birthday-freebies-2026-for-a-day-of-free-food-and-fun.html"],
+tsl:["TheSmartLocal MY, May 2026","https://thesmartlocal.my/birthday-deals-freebies-malaysia/"],
+mwp:["MyWeekendPlan, Feb 2026","https://myweekendplan.asia/birthday-freebies-offers-in-malaysia/"],
+says:["SAYS, Feb 2024","https://says.com/my/lifestyle/birthday-discounts"],
+seph:["Sephora MY help centre (official), 2025","https://sephoramy.zendesk.com/hc/en-us/articles/360029600412-What-other-Birthday-Benefits-am-I-entitled-to-Gold-Black-Members"],
+gsc:["GSC Rewards tiers (official)","https://www.gsc.com.my/faq/gsc-rewards-member-tiering/"]
+};
+const D_MY=[
+{b:"Starbucks",c:"drink",p:"Free cake slice with any handcrafted drink",h:"Starbucks Rewards (Starbucks Card, activated with RM20 in store).",k:"Drink purchase needed.",w:"Birthday month (reward lasts 30 days)",f:0,n:0,ok:0,s:["rp","tsl"]},
+{b:"Coffee Bean & Tea Leaf",c:"drink",p:"Free cake slice with a handcrafted drink, or 20% off the bill",h:"MyCBTL / Coffee Bean Card membership; show card and IC.",k:"Drink purchase needed. 20% excludes machines, capsules and accessories. Sources differ on the window.",w:"Birthday ±3 days (some say birthday month)",f:1,n:0,ok:0,s:["rp","mwp","says"]},
+{b:"ZUS Coffee",c:"drink",p:"Free sliced cake (Buy 1 Free 1 cake voucher)",h:"Birthday voucher in the ZUS Coffee app.",k:"Minimum spend and eligible cakes may apply.",w:"Birthday month",f:1,n:0,ok:1,s:["eos","mwp"]},
+{b:"Tealive",c:"drink",p:"Buy 1 Free 1 drink voucher",h:"Tealive app loyalty programme.",k:"Once a year; toppings extra. Not at klia2, KidZania, Cold Storage, MaxValu or Aeon Delica outlets.",w:"Birthday month",f:1,n:0,ok:1,s:["eos","bpm","says"]},
+{b:"Gong Cha",c:"drink",p:"RM10 drink voucher plus 118 birthday points",h:"Gong Cha Royalty Card; voucher lands in your Rewards list.",k:"One-time joining fee for the card. Pay the difference above RM10.",w:"30 days from issue in birthday month",f:0,n:1,ok:0,s:["rp","mwp"]},
+{b:"KOI Thé",c:"drink",p:"Buy 1 Free 1 on selected drinks",h:"KOI Thé membership.",k:"Not every drink qualifies.",w:"Birthday month",f:1,n:0,ok:1,s:["eos","bpm"]},
+{b:"Gigi Coffee",c:"drink",p:"Free drink",h:"Gigi Coffee app with your birthday verified.",k:"Drink selection set in the app.",w:"Birthday month",f:1,n:1,ok:1,s:["eos","mwp"]},
+{b:"Boost Juice",c:"drink",p:"Free Birthday Boost, any size",h:"Vibe Club in the Boost Juice MY app; show NRIC or passport.",k:"Account needs at least 1 point (one earlier purchase). Once a year. Sources differ on the window.",w:"Up to 14 days before or after birthday",f:1,n:1,ok:1,s:["eos","rp","bpm"]},
+{b:"Tim Hortons",c:"drink",p:"Free doughnut; Gold tier also gets 2 regular Iced Capps",h:"Tims Rewards in the app.",k:"Nov 2026 report says a RM30 minimum purchase applies; older roundups say none.",w:"Birthday month",f:1,n:0,ok:1,s:["eos","rp"]},
+{b:"Bask Bear Coffee",c:"drink",p:"Free drink with any toastie",h:"Register in the Bask Bear app.",k:"App users only; toastie purchase needed.",w:"Birthday month",f:1,n:0,ok:0,s:["mwp"]},
+{b:"7-Eleven",c:"drink",p:"Free Slurpee",h:"My7E app, e-Coupon section; show member IC at the counter.",k:"One per member.",w:"Birthday month",f:1,n:1,ok:0,s:["mwp","says"]},
+{b:"OLDTOWN White Coffee",c:"drink",p:"Free birthday meal",h:"OLDTOWN membership; show IC.",k:"Dine-in at Kopitiam outlets only, not Express. Last reported 2024.",w:"Birthday month",f:1,n:1,ok:0,s:["says"]},
+{b:"FamilyMart",c:"sweet",p:"Free Sofuto soft serve",h:"MYFamilyMart app, Birthday Reward in the Rewards tab.",k:"Check your outlet takes part.",w:"Birthday month",f:1,n:1,ok:1,s:["eos","bpm","rp"]},
+{b:"emart24",c:"sweet",p:"Free soft serve cone",h:"Redeem in the emart24 app.",k:"App members only.",w:"Birthday month",f:1,n:1,ok:1,s:["e24"]},
+{b:"Inside Scoop",c:"sweet",p:"Buy 1 Free 1 single scoop",h:"Inside Scoop Insiders Club app.",k:"Some sources say a first purchase is needed before the reward unlocks.",w:"Birthday month",f:1,n:0,ok:1,s:["eos","bpm","rp"]},
+{b:"Baskin-Robbins",c:"sweet",p:"Free regular scoop, plus 25% off birthday cakes",h:"Club 31 in the Baskin-Robbins Malaysia app.",k:"Reward scales by tier.",w:"Birthday month",f:1,n:1,ok:1,s:["bpm","mwp"]},
+{b:"Yobe Crafted",c:"sweet",p:"2 small plain frozen yoghurts for RM8.99",h:"At participating outlets.",k:"Check outlet conditions.",w:"Birthday month",f:1,n:0,ok:1,s:["eos"]},
+{b:"llaollao",c:"sweet",p:"Free small tub voucher",h:"MyllaollaoClub app.",k:"Needs one point-earning purchase before your birthday. Ages 14+.",w:"Birthday month",f:1,n:1,ok:0,s:["mwp","says"]},
+{b:"Piccoli Lotti",c:"sweet",p:"Free gelato scoop",h:"Just show your IC.",k:"No sign-up needed.",w:"Birthday ±3 days",f:1,n:1,ok:1,s:["bpm","tsl"]},
+{b:"Matcha Eight",c:"sweet",p:"Free scoop of premium tea ice cream (usually RM14)",h:"Matcha Eight membership.",k:"Members only.",w:"Birthday month",f:1,n:1,ok:0,s:["rp","tsl"]},
+{b:"Four Beans",c:"sweet",p:"Free bowl of shaved ice",h:"Four Beans membership.",k:"Members only.",w:"Birthday month",f:1,n:1,ok:0,s:["tsl"]},
+{b:"O'cha",c:"sweet",p:"Free bingsu voucher",h:"O'cha membership.",k:"Buy two drinks; in-store only.",w:"Birthday month",f:1,n:0,ok:0,s:["tsl"]},
+{b:"Tous Les Jours",c:"sweet",p:"Free cake slice and coffee or tea (worth RM28.80)",h:"Free TLJ Fresh Rewards account; voucher arrives in birthday month.",k:"New members also get RM10 on sign-up.",w:"30 days from voucher",f:1,n:1,ok:0,s:["rp","tsl"]},
+{b:"RT Pastry",c:"sweet",p:"Cake slice + RM20–30 voucher, or a free whole cake for RT Prime",h:"RT Pastry membership tiers.",k:"Super Foodie needs RM50 spend, Master Pastry RM60.",w:"Birthday ±3 days",f:1,n:0,ok:0,s:["rp","tsl"]},
+{b:"OGA",c:"sweet",p:"Free cake slice (three flavours)",h:"Show IC or passport.",k:"RM20 minimum on one receipt.",w:"Birthday ±3 days",f:1,n:0,ok:0,s:["tsl"]},
+{b:"65°C Ondo",c:"sweet",p:"Free gift pack of bread, cakes or cookies",h:"Show IC with any purchase.",k:"Birthday person must be 18+.",w:"Birthday ±1 day",f:1,n:0,ok:1,s:["bpm","tsl"]},
+{b:"Potato Corner",c:"fast",p:"Free large fries with any purchase",h:"Show IC; no sign-up.",k:"One per person; not with other promotions.",w:"Birthday only",f:1,n:0,ok:1,s:["eos","bpm","rp"]},
+{b:"KFC",c:"fast",p:"Free Snack Plate combo (2 pieces of chicken)",h:"Add your birthday in the KFC app profile; voucher comes by email.",k:"One voucher per member.",w:"30 days from the email",f:1,n:1,ok:1,s:["bpm","mwp"]},
+{b:"Marrybrown",c:"fast",p:"50% off a Lucky Plate Combo",h:"Voucher in the MB app; show it before ordering.",k:"Once per member; screenshots not accepted.",w:"Birthday month",f:1,n:0,ok:0,s:["mwp","says"]},
+{b:"The Chicken Rice Shop",c:"fast",p:"50% off a single combo meal",h:"Member reward.",k:"Details thin; check with the outlet.",w:"Birthday month",f:1,n:0,ok:0,s:["bpm"]},
+{b:"Kenny Rogers ROASTERS",c:"fast",p:"Free birthday meal with a main meal purchase",h:"Show proof of birthday.",k:"Purchase needed.",w:"Birthday only",f:1,n:0,ok:0,s:["bpm"]},
+{b:"Bungkus Kaw Kaw",c:"dine",p:"Free Signature Nasi Lemak and signature drink",h:"Register in the Bungkus Kaw Kaw app.",k:"App members only.",w:"1 month from voucher",f:1,n:1,ok:1,s:["bpm","tsl"]},
+{b:"Ah Cheng Laksa",c:"dine",p:"Free Asam Laksa plus longan drink",h:"Show IC.",k:"No strings attached, per roundups.",w:"Birthday ±1 day",f:1,n:1,ok:1,s:["bpm","tsl"]},
+{b:"Boat Noodle",c:"dine",p:"Two free bowls of boat noodles",h:"Boat Noodle membership.",k:"No minimum spend.",w:"Birthday month",f:1,n:1,ok:0,s:["tsl"]},
+{b:"Torii Teppanyaki",c:"dine",p:"Free chicken teppanyaki set",h:"Show proof of birthday.",k:"Buy any dish in the same transaction.",w:"Birthday ±1 day",f:1,n:0,ok:1,s:["bpm","tsl"]},
+{b:"Fei Fan Hotpot",c:"dine",p:"Birthday person eats free",h:"Show IC.",k:"At least 3 paying guests.",w:"Birthday ±3 days",f:1,n:0,ok:0,s:["rp","tsl"]},
+{b:"Thai Geng Mookata",c:"dine",p:"RM9.90 buffet for the birthday person",h:"Dine in and show IC.",k:"At least 3 paying adults.",w:"Birthday ±3 days",f:1,n:0,ok:0,s:["tsl"]},
+{b:"Wagyu More",c:"dine",p:"Buy 3 Free 1 buffet",h:"Dine-in buffet.",k:"Membership, reservation and dining-period rules may apply.",w:"Birthday month",f:1,n:0,ok:1,s:["eos"]},
+{b:"KL Steamboat & Grill",c:"dine",p:"Free steamboat and grill buffet",h:"Show proof of birthday.",k:"Group rules not published.",w:"Birthday only",f:1,n:0,ok:0,s:["bpm"]},
+{b:"Seoul Garden",c:"dine",p:"25% off the whole bill",h:"Show Malaysian IC.",k:"At least one full-paying adult; dine-in.",w:"Birthday month",f:1,n:0,ok:0,s:["mwp","says"]},
+{b:"Bar BQ Plaza",c:"dine",p:"30% off your birthday meal",h:"Show proof of birthday.",k:"Check outlet terms.",w:"Birthday only",f:1,n:0,ok:0,s:["bpm"]},
+{b:"Morganfield's",c:"dine",p:"20% off the bill (excl. alcohol)",h:"Show IC.",k:"Dine-in; not on public holidays or their eves.",w:"Birthday month",f:1,n:0,ok:0,s:["mwp","says"]},
+{b:"TGI Fridays",c:"dine",p:"Free Fridays Sig Glz Chicken (RM33.90) or free dessert",h:"Fridays Rewards membership.",k:"Older roundups say a main-course purchase is needed for the dessert.",w:"Birthday ±3 days",f:1,n:0,ok:1,s:["bpm","mwp"]},
+{b:"Sushi King",c:"dine",p:"Free dessert plus 200 Smile Points (worth RM10)",h:"Sushi King membership.",k:"Members only.",w:"Birthday month",f:1,n:1,ok:1,s:["bpm","mwp"]},
+{b:"Manhattan FISH MARKET",c:"dine",p:"Free Manhattan Mud Pie, up to 10% off, 100 bonus points",h:"Membership.",k:"Mud pie comes with a Celebration Tower of bottomless drinks.",w:"Birthday month",f:1,n:0,ok:1,s:["bpm","mwp"]},
+{b:"IPPUDO",c:"dine",p:"Buy 1 Free 1 ramen or katsu",h:"Show proof of birthday.",k:"Check outlet terms.",w:"Birthday month",f:1,n:0,ok:0,s:["bpm"]},
+{b:"Zoo Negara",c:"fun",p:"Free admission",h:"Walk in with original MyKad or MyKid; QR form at the counter.",k:"Malaysians only. Companions pay. No online booking.",w:"Birthday to 30 days after",f:1,n:1,ok:1,s:["rb","bpm","rp"]},
+{b:"KL Tower",c:"fun",p:"Free Observation Deck ticket",h:"Buy in person with original MyKad.",k:"Malaysian citizens; companions pay.",w:"Birthday month",f:1,n:1,ok:1,s:["rb","rp"]},
+{b:"i-City Theme Park",c:"fun",p:"Free All Day Happyness Pass",h:"i-City SuperApp with birthday and verified phone.",k:"Register 30+ days before your birthday month; ID must match.",w:"Birthday month",f:1,n:1,ok:1,s:["rb","bpm"]},
+{b:"SuperPark Malaysia",c:"fun",p:"Free 3-hour play session; up to 4 friends get 20% off",h:"Walk in with ID.",k:"At least one paying adult; grip socks extra.",w:"Birthday month",f:1,n:0,ok:1,s:["rb","eos"]},
+{b:"Drawbridge Terengganu",c:"fun",p:"Free Gallery admission",h:"Walk in with original ID.",k:"One accompanying adult must buy a ticket.",w:"Birthday month",f:1,n:0,ok:1,s:["rb"]},
+{b:"Sunway Pyramid Ice",c:"fun",p:"Free skating session incl. Bobby skating aid",h:"Skate Card membership.",k:"Membership fee and session limits may apply.",w:"Birthday month",f:0,n:1,ok:1,s:["eos","rp"]},
+{b:"Red Box Karaoke",c:"fun",p:"Free 3-hour karaoke session",h:"Red Box membership.",k:"At least one paying guest; once a day.",w:"Birthday month",f:1,n:0,ok:0,s:["rp","tsl"]},
+{b:"Monkeys Canopy (Kajang)",c:"fun",p:"Free entry with 6 paying guests, otherwise 50% off",h:"Show proof of birthday.",k:"Session games 50% off with 4+ paying guests.",w:"Birthday",f:1,n:0,ok:0,s:["rp","tsl"]},
+{b:"LEGOLAND Malaysia",c:"fun",p:"Free entry for a child 11 or under, plus RM20 retail voucher",h:"Show proof of birth date at the ticket counter.",k:"Adults pay. Last reported 2024.",w:"Within 7 days of the birthday",f:1,n:1,ok:0,s:["says"]},
+{b:"GSC Cinemas",c:"fun",p:"Birthday-month movie vouchers (2 free tickets reported for Gold/Platinum)",h:"GSC Rewards in the GSC app; see Tier Benefits.",k:"Value depends on tier.",w:"Birthday month",f:1,n:1,ok:1,s:["bpm","gsc"]},
+{b:"UNIQLO",c:"shop",p:"RM15 off RM150",h:"UNIQLO MY app; sign up before your birthday month.",k:"In store.",w:"Birthday month",f:1,n:0,ok:1,s:["bpm","says"]},
+{b:"Cotton On",c:"shop",p:"RM15 off RM45",h:"Cotton On Perks membership.",k:"Minimum spend.",w:"Birthday month",f:1,n:0,ok:0,s:["bpm"]},
+{b:"Don Don Donki",c:"shop",p:"RM15 off birthday voucher",h:"Donki membership app.",k:"Check voucher terms.",w:"Birthday month",f:1,n:0,ok:0,s:["bpm"]},
+{b:"Machines",c:"shop",p:"Machines+ birthday voucher up to RM100",h:"Machines+ membership.",k:"Value depends on tier.",w:"Birthday month",f:1,n:0,ok:0,s:["bpm"]},
+{b:"H&M",c:"shop",p:"15% off fashion",h:"H&M app membership.",k:"Last reported 2024.",w:"Birthday month",f:1,n:1,ok:0,s:["says"]},
+{b:"Sephora",c:"beauty",p:"Free Benefit brow service and FRESH birthday facial",h:"Book online; Gold or Black members only.",k:"Facial at One Utama only; brows at selected stores.",w:"Birthday month",f:0,n:1,ok:0,s:["seph"]},
+{b:"Watsons",c:"beauty",p:"5x or 10x points on first birthday-month purchase",h:"Watsons Club membership.",k:"Multiplier depends on tier.",w:"Birthday month",f:1,n:0,ok:0,s:["bpm"]},
+{b:"Guardian",c:"beauty",p:"MYguardian Rewards birthday offers",h:"MYguardian Rewards membership.",k:"Offer amount not published.",w:"Birthday month",f:1,n:0,ok:0,s:["bpm"]},
+{b:"The Body Shop",c:"beauty",p:"25% off",h:"Love Your Body membership in the app.",k:"RM150 on one receipt; Malaysian phone number needed. Last reported 2024.",w:"Birthday month",f:1,n:0,ok:0,s:["says"]},
+{b:"Big Pharmacy",c:"beauty",p:"RM10 birthday coupon",h:"Big Pharmacy membership.",k:"Check coupon terms.",w:"Birthday month",f:1,n:0,ok:0,s:["bpm"]},
+{b:"Hong Leong Bank",c:"bank",p:"3.65% p.a. birthday bonus savings rate",h:"Hong Leong savings account.",k:"Campaign ends 31 Dec 2026.",w:"Birthday month",f:0,n:0,ok:0,s:["bpm"]},
+{b:"Maybank cards",c:"bank",p:"Double TreatsPoints on card spend",h:"Maybank credit card.",k:"Eligible cards only.",w:"Birthday month",f:0,n:0,ok:0,s:["bpm"]},
+{b:"Dorsett Hotels",c:"hotel",p:"Up to 50% off room rates",h:"Book direct with birthday offer.",k:"Subject to availability.",w:"Birthday month",f:1,n:0,ok:0,s:["bpm"]},
+{b:"Ascott",c:"hotel",p:"30% off Best Flexible Rates",h:"Birthday e-voucher via Ascott Star Rewards.",k:"Member e-voucher.",w:"Birthday month",f:1,n:0,ok:0,s:["bpm"]},
+{b:"Furama Bukit Bintang",c:"hotel",p:"RM28 off your stay",h:"FURAMAfirst membership.",k:"Members only.",w:"Birthday month",f:1,n:0,ok:0,s:["bpm"]}
+];
+
+const esc=t=>String(t).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const $=id=>document.getElementById(id);
+const CC={sg:{S:S_SG,D:D_SG,h1:"Singapore birthday perks",checked:"Last checked 11 December 2026.",ph:"Search a brand or perk, e.g. buffet, cake, Starbucks",tips:"\n      <div><h3>Sign up early</h3><p>Many programmes need your birth date on file before the month starts, or a first purchase beforehand (Starbucks, Boost, Plain Vanilla, Gelatissimo, Yo-Chi).</p></div>\n      <div><h3>Bring photo ID</h3><p>Expect to show NRIC, passport or another ID with your birth date, and the member card or app.</p></div>\n      <div><h3>Watch the window</h3><p>Most perks run the whole birthday month, but some are birthday-day only (Swensen's), birthday \u00b11 day (Ikkousha) or \u00b114 days (Boost).</p></div>\n      <div><h3>Read the catch</h3><p>Group buffets need paying friends, vouchers have minimum spends, and a few programmes charge a joining fee. The labels on each coupon flag these.</p></div>",foot:"Compiled from brand pages and Singapore deal roundups published in 2026. Each coupon links its source and the date that source was last updated. \"Recently confirmed\" means a brand page or at least one roundup updated from October 2026 onward; \"Check first\" means the only source is older or sources disagree."},my:{S:S_MY,D:D_MY,h1:"Malaysia birthday perks",checked:"Last checked 12 December 2026.",ph:"Search a brand or perk, e.g. buffet, cake, Zoo Negara",tips:"\n      <div><h3>Sign up early</h3><p>Many apps need your birthday on file before the month starts, or a first purchase beforehand (Boost Juice, llaollao, i-City needs 30 days).</p></div>\n      <div><h3>Bring your MyKad</h3><p>Expect to show MyKad, MyKid or a passport with your birth date. Free entry at Zoo Negara and KL Tower is for Malaysian citizens.</p></div>\n      <div><h3>Watch the window</h3><p>Most perks run the whole birthday month, but some are birthday-day only (Potato Corner, Bar BQ Plaza), \u00b11 day (Ah Cheng Laksa) or after your birthday only (Zoo Negara).</p></div>\n      <div><h3>Read the catch</h3><p>Hotpot and buffet deals need paying friends, vouchers have minimum spends, and a few cards charge a joining fee or top-up. The labels on each coupon flag these.</p></div>",foot:"Compiled from Malaysian deal roundups and brand pages published 2024 to 2026. Each coupon links its source and the date that source was last updated. \"Recently confirmed\" means at least one roundup or brand page updated from October 2026 onward lists the perk; \"Check first\" means the only sources are older, thin or disagree."}};
+let S,D,cc="sg";
+let cat="all";
+const st=$("stats"),chips=$("chips");
+const setup=()=>{
+const nFree=D.filter(d=>d.f&&d.n).length;
+st.innerHTML=[[D.length,"perks listed"],[Object.keys(C).length,"categories"],[nFree,"free to join, no min spend"]].map(([v,l])=>`<div class="stat"><b>${v}</b><span>${l}</span></div>`).join("");
+const counts={};D.forEach(d=>counts[d.c]=(counts[d.c]||0)+1);
+chips.innerHTML=`<button class="chip" data-c="all" aria-pressed="${cat==="all"}">All<i>${D.length}</i></button>`+Object.entries(C).map(([k,v])=>`<button class="chip" data-c="${k}" aria-pressed="${cat===k}">${esc(v)}<i>${counts[k]||0}</i></button>`).join("");
+};
+const setCC=(c,keep)=>{cc=CC[c]?c:"sg";const x=CC[cc];S=x.S;D=x.D;if(!keep)cat="all";
+$("h1").textContent=x.h1;$("checked").textContent=x.checked;$("q").placeholder=x.ph;$("tips").innerHTML=x.tips;$("foot").textContent=x.foot;
+document.title=x.h1;document.documentElement.lang=cc==="my"?"en-MY":"en-SG";
+document.querySelectorAll(".cc button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.cc===cc));
+setup();};
+const card=d=>`<article class="cp"><div class="top"><div class="cat"><span>${esc(C[d.c])}</span><span class="flag ${d.ok?"ok":""}">${d.ok?"Recently confirmed":"Check first"}</span></div><h3>${esc(d.b)}</h3><p class="perk">${esc(d.p)}</p><dl><dt>Claim</dt><dd>${esc(d.h)}</dd><dt>Catch</dt><dd>${esc(d.k)}</dd><dt>When</dt><dd>${esc(d.w)}</dd></dl><div class="tags">${d.f?'<span class="tag">Free to join</span>':'<span class="tag">Fee, top-up or eligibility</span>'}${d.n?'<span class="tag">No min spend</span>':'<span class="tag">Purchase needed</span>'}</div></div><div class="stub"><span>Source</span>${d.s.map(k=>`<a href="${esc(S[k][1])}" target="_blank" rel="noopener">${esc(S[k][0])}</a>`).join("")}</div></article>`;
+const render=()=>{
+  const q=$("q").value.trim().toLowerCase();
+  const fF=$("fFree").checked,fN=$("fNoMin").checked,fO=$("fOk").checked;
+  const r=D.filter(d=>(cat==="all"||d.c===cat)&&(!fF||d.f)&&(!fN||d.n)&&(!fO||d.ok)&&(!q||(d.b+" "+d.p+" "+d.h+" "+d.k+" "+C[d.c]).toLowerCase().includes(q))).sort((a,b)=>a.b.localeCompare(b.b));
+  $("grid").innerHTML=r.map(card).join("");
+  $("empty").hidden=r.length>0;
+  $("count").textContent=`Showing ${r.length} of ${D.length}`;
+  try{history.replaceState(null,"","#"+cc)}catch(e){}
+  try{localStorage.setItem("sgbday",JSON.stringify({cc,cat,q:$("q").value,fF,fN,fO}))}catch(e){}
+};
+chips.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;cat=b.dataset.c;chips.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x===b));render()});
+["q","fFree","fNoMin","fOk"].forEach(id=>$(id).addEventListener("input",render));
+$("reset").addEventListener("click",()=>{cat="all";$("q").value="";["fFree","fNoMin","fOk"].forEach(id=>$(id).checked=false);chips.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x.dataset.c==="all"));render()});
+document.querySelector(".cc").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.dataset.cc===cc)return;setCC(b.dataset.cc);render()});
+let s=null;try{s=JSON.parse(localStorage.getItem("sgbday")||"null")}catch(e){}
+const hc=location.hash.slice(1).toLowerCase();
+const startCC=CC[hc]?hc:(s&&CC[s.cc]?s.cc:"sg");
+if(s&&(s.cc||"sg")===startCC){cat=C[s.cat]?s.cat:"all";$("q").value=s.q||"";$("fFree").checked=!!s.fF;$("fNoMin").checked=!!s.fN;$("fOk").checked=!!s.fO}
+setCC(startCC,true);
+addEventListener("hashchange",()=>{const h=location.hash.slice(1).toLowerCase();if(CC[h]&&h!==cc){setCC(h);render()}});
+render();
+/* cake decorations */
+const ns="http://www.w3.org/2000/svg";
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const cols=["#ffc93c","#ffffff","#7fe0d2","#ff9ab8"];
+$("confetti").innerHTML=Array.from({length:42},()=>{const x=rnd()*400,y=rnd()*230,c=cols[Math.floor(rnd()*cols.length)],a=Math.floor(rnd()*90);return rnd()<.5?`<rect x="${x.toFixed(0)}" y="${y.toFixed(0)}" width="10" height="5" rx="2" fill="${c}" transform="rotate(${a} ${x.toFixed(0)} ${y.toFixed(0)})"/>`:`<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="3.5" fill="${c}"/>`}).join("");
+$("candles").innerHTML=[140,175,210,245].map((x,i)=>`<rect x="${x}" y="66" width="12" height="48" rx="3" fill="${i%2?"#ffc93c":"#7fe0d2"}"/><rect x="${x}" y="66" width="5" height="48" rx="2" fill="#fff" opacity=".35"/><path class="flame" style="animation-delay:${i*.2}s" d="M${x+6} 40 q9 14 0 24 q-9 -10 0 -24z" fill="#ffe27a"/><path d="M${x+6} 52 q4 6 0 11 q-4 -5 0 -11z" fill="#ff8a3d"/>`).join("");
+}
+</script>
+</body>
+</html>
