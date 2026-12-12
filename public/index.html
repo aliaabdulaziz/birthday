@@ -67,13 +67,17 @@ h1{font:400 clamp(36px,5.4vw,58px)/1.05 Shrikhand,Georgia,serif;margin:0 0 12px;
 .sel{display:inline-flex;align-items:center;gap:6px;font-size:14px;padding:0 4px 0 12px;min-height:40px;border-radius:999px;border:2px solid var(--line)}
 .sel select{font:500 16px "DM Sans",sans-serif;border:0;background:none;color:var(--ink);min-height:36px;cursor:pointer}
 .sel select option{color:#2a0a17}
-.tag.ah{background:#fff1c7;color:#6b4a00}.tag.go{background:#dff5e6;color:#145c2e}
+.tag.ah{background:#fff1c7;color:#6b4a00}.tag.go{background:#dff5e6;color:#145c2e}.tag.nt{background:var(--chip);color:var(--mut)}
 .count{font-size:14px;color:var(--mut);margin-left:auto}
 main.band{padding-top:24px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:18px}
 .cp{background:var(--card);border-radius:14px;display:flex;flex-direction:column;box-shadow:0 1px 0 var(--line),0 0 0 1px var(--line);position:relative}
 .cp .top{padding:16px 18px 14px;flex:1}
-.cat{font-size:13px;color:var(--mut);display:flex;justify-content:space-between;gap:8px;align-items:center}
+.cat{font-size:13px;color:var(--mut);display:flex;gap:8px;align-items:center}.cat>span:first-child{margin-right:auto}
+.ib{flex:none;width:30px;height:30px;margin:-4px -6px -4px -2px;border:0;border-radius:50%;background:none;color:var(--mut);cursor:pointer;display:grid;place-items:center}
+.ib svg{width:19px;height:19px}.ib:hover,.ib[aria-expanded=true]{color:var(--rasp);background:var(--chip)}
+.src{margin:8px 0 2px;padding:8px 12px;border-radius:10px;background:var(--chip);font-size:13.5px;display:flex;flex-wrap:wrap;gap:4px 12px}
+.src[hidden]{display:none}.src b{font-weight:500;color:var(--mut)}.src a{font-weight:500;text-underline-offset:2px}
 .flag{font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:#fff1c7;color:#6b4a00;white-space:nowrap}
 .flag.ok{background:#dff5e6;color:#145c2e}
 .cp h3{margin:4px 0 4px;font-size:20px;line-height:1.2}
@@ -84,7 +88,7 @@ dl{margin:0;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px
 dt{color:var(--mut);font-weight:500}
 dd{margin:0}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.tag{font-size:12.5px;padding:2px 8px;border-radius:6px;background:var(--chip)}
+.tag{font-size:12.5px;font-weight:500;line-height:1.3;padding:3px 10px;border-radius:999px;background:var(--chip);color:var(--ink);white-space:nowrap}
 .stub{border-top:2px dashed var(--line);padding:10px 18px 12px;font-size:13.5px;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;position:relative}
 .stub::before,.stub::after{content:"";position:absolute;top:-9px;width:16px;height:16px;border-radius:50%;background:var(--bg)}
 .stub::before{left:-8px}.stub::after{right:-8px}
@@ -582,14 +586,15 @@ $("h1").textContent=x.h1;$("checked").textContent=x.checked;$("q").placeholder=x
 document.title=x.h1;document.documentElement.lang=cc==="my"?"en-MY":"en-SG";
 document.querySelectorAll(".cc button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.cc===cc));
 setup();base=[];focus=null;if(map)fitCC();};
-const utag=d=>d.u==="ahead"?`<span class="tag ah" title="${esc(d.ul||"")}">Join ahead${d.ul?": "+esc(d.ul):""}</span>`:d.u==="now"?`<span class="tag go">Can join this month${d.ul?": "+esc(d.ul):""}</span>`:d.u==="none"?'<span class="tag go">No sign-up needed</span>':'<span class="tag">Sign-up timing not stated</span>';
+const utag=d=>d.u==="ahead"?`<span class="tag ah" title="${esc(d.ul||"")}">Join ahead</span>`:d.u==="now"?`<span class="tag go" title="${esc(d.ul||"")}">Can join this month</span>`:d.u==="none"?'<span class="tag go">No sign-up</span>':'<span class="tag nt">Sign-up timing unknown</span>';
+const ISVG='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/><path fill="currentColor" d="M11 10.5h2V17h-2zM12 6.6a1.3 1.3 0 1 1 0 2.6 1.3 1.3 0 0 1 0-2.6z"/></svg>';
 const slug=b=>"cp-"+b.toLowerCase().replace(/[^a-z0-9]+/g,"-");
 const PINSVG='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>';
-const pinTag=d=>(hasMap&&!(P[d.b]||[]).length)?'<span class="tag">No map pin</span>':"";
+
 const pinBtn=d=>{if(!hasMap)return "";const n=(P[d.b]||[]).length;if(!n)return "";const on=focus===d.b;return `<button class="pinb${on?" on":""}" type="button" data-pin="${esc(d.b)}" aria-pressed="${on}">${PINSVG}${on?"Back to all perks":n>1?`Show ${n} places on map`:"Show on map"}</button>`};
 const SHSVG='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>';
 const shareBtn=d=>`<button class="shb" type="button" data-share="${esc(d.b)}" aria-label="Share ${esc(d.b)} perk">${SHSVG}Share</button>`;
-const card=d=>`<article class="cp" id="${slug(d.b)}"><div class="top"><div class="cat"><span>${esc(C[d.c])}</span><span class="flag ${d.ok?"ok":""}">${d.ok?"Recently confirmed":"Check first"}</span></div><h3>${esc(d.b)}</h3><p class="perk">${esc(d.p)}</p><dl><dt>Claim</dt><dd>${esc(d.h)}</dd><dt>Catch</dt><dd>${esc(d.k)}</dd><dt>When</dt><dd>${esc(d.w)}</dd></dl><div class="tags">${d.f?'<span class="tag">Free to join</span>':'<span class="tag">Fee, top-up or eligibility</span>'}${d.n?'<span class="tag">No min spend</span>':'<span class="tag">Purchase needed</span>'}${utag(d)}${pinTag(d)}</div><div class="acts">${pinBtn(d)}${shareBtn(d)}</div></div><div class="stub"><span>Source</span>${d.s.map(k=>`<a href="${esc(S[k][1])}" target="_blank" rel="noopener">${esc(S[k][0])}</a>`).join("")}</div></article>`;
+const card=d=>`<article class="cp" id="${slug(d.b)}"><div class="top"><div class="cat"><span>${esc(C[d.c])}</span><span class="flag ${d.ok?"ok":""}">${d.ok?"Recently confirmed":"Check first"}</span><button class="ib" type="button" data-src aria-expanded="false" aria-controls="src-${slug(d.b)}" aria-label="Sources for ${esc(d.b)}" title="Sources">${ISVG}</button></div><div class="src" id="src-${slug(d.b)}" hidden><b>Source${d.s.length>1?"s":""}</b>${d.s.map(k=>`<a href="${esc(S[k][1])}" target="_blank" rel="noopener">${esc(S[k][0])}</a>`).join("")}</div><h3>${esc(d.b)}</h3><p class="perk">${esc(d.p)}</p><dl><dt>Claim</dt><dd>${esc(d.h)}</dd><dt>Catch</dt><dd>${esc(d.k)}</dd><dt>When</dt><dd>${esc(d.w)}</dd></dl><div class="tags">${d.f?'<span class="tag go">Free to join</span>':'<span class="tag ah">Fee or criteria to join</span>'}${d.n?'<span class="tag go">No spend needed</span>':'<span class="tag ah">Spend needed</span>'}${utag(d)}</div><div class="acts">${pinBtn(d)}${shareBtn(d)}</div></div></article>`;
 const hasMap=typeof L!=="undefined"&&typeof L.markerClusterGroup==="function";
 const BOUNDS={sg:[[1.21,103.6],[1.47,104.04]],my:[[0.85,99.6],[7.4,119.3]]};
 let map=null,cl=null,showMap=true,base=[];
@@ -663,6 +668,7 @@ const shareIt=async(title,text,url)=>{
   toast(await copyText(text+" "+url)?"Copied! Paste it into WhatsApp or any chat.":"Could not copy. The link is: "+url);
 };
 const where=()=>cc==="my"?"Malaysia":"Singapore";
+$("grid").addEventListener("click",e=>{const b=e.target.closest("[data-src]");if(!b)return;const o=b.getAttribute("aria-expanded")!=="true";b.setAttribute("aria-expanded",o);document.getElementById(b.getAttribute("aria-controls")).hidden=!o});
 $("grid").addEventListener("click",e=>{const b=e.target.closest("[data-share]");if(!b)return;const d=D.find(x=>x.b===b.dataset.share);if(!d)return;
   shareIt(d.b+" birthday perk","🎂 "+d.b+" birthday perk in "+where()+": "+d.p+".",perkURL(d))});
 $("shareSite").addEventListener("click",()=>shareIt(CC[cc].h1,"🎂 Free birthday treats in "+where()+": cakes, drinks, buffets, park entry and more, with how to claim each one.",SITE+"#"+cc));
