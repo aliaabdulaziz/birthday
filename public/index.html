@@ -9,13 +9,13 @@
 <meta property="og:site_name" content="Birthday perks">
 <meta property="og:title" content="Birthday perks: Singapore &amp; Malaysia">
 <meta property="og:description" content="Free cakes, drinks, buffets, park entry and vouchers you can claim in your birthday month in Singapore and Malaysia, with how to claim each one.">
-<meta property="og:url" content="https://birthday.hungryalia.workers.dev/">
-<meta property="og:image" content="https://birthday.hungryalia.workers.dev/og.png">
+<meta property="og:url" content="https://birthdaylah.com/">
+<meta property="og:image" content="https://birthdaylah.com/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="A birthday cake with candles and the words Birthday perks, Singapore and Malaysia">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="canonical" href="https://birthday.hungryalia.workers.dev/">
+<link rel="canonical" href="https://birthdaylah.com/">
 <meta name="claude:search" content="A searchable directory of birthday freebies, discounts and member rewards in Singapore and Malaysia, with a switch between the two countries, from cafés and buffets to attractions, retail, beauty and bank cards. Filter by category, search by brand, and keep only perks with free sign-up or no minimum spend, or that you can still join in your birthday month. Each perk lists what you get, how to claim it, the conditions and a source link. Styled like a festive coupon book.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
@@ -654,7 +654,7 @@ if(hasMap){
 setCC(startCC,true);
 setShow(hasMap&&showMap);nAct();
 /* sharing */
-const SITE=/^https?:$/.test(location.protocol)?location.origin+location.pathname:"https://birthday.hungryalia.workers.dev/";
+const SITE=/^https?:$/.test(location.protocol)?location.origin+location.pathname:"https://birthdaylah.com/";
 const perkURL=d=>SITE+"#"+cc+"/"+slug(d.b).slice(3);
 let toastT=0;const toast=m=>{const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("on"),3200)};
 const copyText=async s=>{try{await navigator.clipboard.writeText(s);return true}catch(e){const ta=document.createElement("textarea");ta.value=s;ta.setAttribute("readonly","");ta.style.cssText="position:fixed;opacity:0";document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand("copy")}catch(e2){}ta.remove();return ok}};

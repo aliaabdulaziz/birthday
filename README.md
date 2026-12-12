@@ -2,10 +2,10 @@
 
 A single-page website listing birthday freebies and discounts in **Singapore** and **Malaysia**: free drinks, cakes, buffets, attraction entry, retail vouchers, bank and hotel perks. Each perk is shown as a coupon with how to claim it, the catch, the validity window and links to its sources.
 
-**Live site:** https://birthday.hungryalia.workers.dev
+**Live site:** https://birthdaylah.com
 
-- Singapore: https://birthday.hungryalia.workers.dev/#sg (73 perks, last checked 11 Dec 2026)
-- Malaysia: https://birthday.hungryalia.workers.dev/#my (71 perks, last checked 12 Dec 2026)
+- Singapore: https://birthdaylah.com/#sg (73 perks, last checked 11 Dec 2026)
+- Malaysia: https://birthdaylah.com/#my (71 perks, last checked 12 Dec 2026)
 
 ## Features
 
@@ -84,6 +84,8 @@ The site is a Cloudflare Worker named `birthday` with static assets, deployed wi
 npx wrangler login     # first time only
 npx wrangler deploy    # uploads ./public and publishes to birthday.<account>.workers.dev
 ```
+
+The custom domain `birthdaylah.com` (bought on Cloudflare Registrar) is attached to the Worker under **Workers & Pages → birthday → Settings → Domains & Routes**. The old `birthday.hungryalia.workers.dev` address still works.
 
 To preview locally:
 
