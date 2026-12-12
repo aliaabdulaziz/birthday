@@ -1,0 +1,44 @@
+name: Report a perk issue
+description: Tell us a birthday perk has ended, changed or has a broken link.
+title: "Perk report: "
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for helping keep the list accurate! The perk details below were filled in from the site.
+  - type: input
+    id: perk
+    attributes:
+      label: Perk
+      description: Brand and perk as shown on the site.
+    validations:
+      required: true
+  - type: input
+    id: country
+    attributes:
+      label: Country
+  - type: input
+    id: link
+    attributes:
+      label: Link to the perk on the site
+  - type: dropdown
+    id: problem
+    attributes:
+      label: What's wrong?
+      options:
+        - The perk has ended
+        - The details have changed (amount, terms, how to claim)
+        - A link is broken
+        - The map location is wrong
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: What's different now? A link to the brand's page or a screenshot helps a lot.
+  - type: input
+    id: when
+    attributes:
+      label: When did you notice?
+      placeholder: e.g. December 2026, at the Orchard outlet
