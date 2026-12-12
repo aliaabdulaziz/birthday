@@ -16,6 +16,9 @@ A single-page website listing birthday freebies and discounts in **Singapore** a
 - Your last country, category, search, toggles and sign-up filter are remembered in `localStorage` (key `sgbday`).
 - **Sharing**: each coupon has a Share button that opens the phone's share sheet (or copies the text and link on desktop). The link is `#<country>/<perk>`, e.g. `#sg/swensen-s` (the perk part is the brand name lowercased with non-alphanumerics turned into `-`). Opening it shows only that perk, with its pins on the map. A "Share this site" button sits next to the country switch.
 - **Link previews**: Open Graph tags plus `public/og.png` (1200×630) so links preview nicely in WhatsApp and other chats.
+- **Plan my birthday**: a button in the hero (or `#sg/plan`, `#my/plan`, `#plan`) opens a checklist. Pick your birthday month and country and perks are grouped into: sign up before the deadline (`u: "ahead"`), sign up early to be safe (no `u`), join any time (`u: "now"`) and no sign-up (`u: "none"`). Deadlines default to the day before the month starts; a lead time in `ul` like "30+ days before your birthday month" or "2+ weeks before" moves it earlier. Ticks, month and filters are kept in `localStorage` (key `sgbday-me`). "Add reminder to calendar" downloads an `.ics` event a week before the earliest deadline.
+- **My list**: a heart on each coupon saves it (per country, `localStorage` key `sgbday-me`); the "♥ My list" chip shows only saved perks, and the planner can filter to them.
+- **Report an issue**: each coupon links to a prefilled GitHub issue form (`.github/ISSUE_TEMPLATE/perk-report.yml`) with the perk, country and link filled in. Reporters need a GitHub account.
 - No build step, no dependencies: everything (HTML, CSS, JS and data) lives in `public/index.html`.
 
 ## Repository layout

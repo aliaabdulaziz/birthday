@@ -187,13 +187,69 @@ main.band{padding:14px max(4vw,12px) 24px}
 @media(max-width:600px){.stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.stat{padding:8px 10px}.stat b{font-size:24px}.stat span{font-size:12.5px;line-height:1.3;display:block}}
 @media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.cake{height:120px;order:2}.hero .txt{order:1}.stats{order:3}}
 @media(max-width:600px){.count{margin-left:0;width:100%}.cake{display:none}}
+
+/* my list, report link */
+:root{--heart:light-dark(#c8174f,#ff6f97)}
+.hb svg path{fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+.hb[aria-pressed=true]{color:var(--heart)}.hb[aria-pressed=true] svg path{fill:currentColor}
+.hb.pop svg{animation:hpop .35s ease-out}@keyframes hpop{50%{transform:scale(1.3)}}
+@media(prefers-reduced-motion:reduce){.hb.pop svg{animation:none}}
+.chip.sv{font-weight:700}.chip.sv[aria-pressed=false]{color:var(--heart)}
+.rep{margin-left:auto;align-self:center;font-size:13px;color:var(--mut);text-underline-offset:2px;padding:6px 0}
+.rep:hover{color:var(--ink)}
+/* planner */
+.pbtn{display:inline-flex;align-items:center;gap:7px;font:700 15px "DM Sans",sans-serif;border:0;border-radius:999px;padding:0 18px 0 14px;min-height:44px;background:var(--sun);color:#2a0a17;cursor:pointer;box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.pbtn:hover{filter:brightness(1.05)}
+.plan{border:0;padding:0;width:min(700px,calc(100vw - 32px));max-height:min(90vh,940px);border-radius:18px;background:var(--bg);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.plan[open]{display:flex;flex-direction:column}
+.plan::backdrop{background:rgba(42,10,23,.55)}
+html:has(.plan[open]){overflow:hidden}
+.ph{display:flex;align-items:center;gap:10px;background:var(--rasp);color:#fff;padding:14px 14px 14px 20px;margin:0}
+.ph h2{margin:0;font-size:26px;flex:1;color:#fff}
+.px{width:44px;height:44px;border:0;border-radius:50%;background:rgba(0,0,0,.18);color:#fff;font-size:20px;cursor:pointer}
+.pctl{display:flex;flex-wrap:wrap;gap:8px;padding:14px 20px 0}
+.pbody{overflow:auto;padding:0 20px 20px;overscroll-behavior:contain}
+.psum{margin:12px 0;font-size:15.5px}
+.psum b{color:var(--rasp)}
+:root[data-theme=dark] .psum b{color:#ff7aa2}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .psum b{color:#ff7aa2}}
+.popt{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px}
+.popt[hidden]{display:none}.popt .shb{min-height:40px;font-size:14px}
+.pg{margin-top:14px;background:var(--card);border-radius:14px;box-shadow:0 0 0 1px var(--line)}
+.pg summary{cursor:pointer;padding:12px 16px;list-style:none;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px}
+.pg summary::-webkit-details-marker{display:none}
+.pg summary::before{content:"▸";color:var(--mut);transition:transform .15s}
+.pg[open] summary::before{transform:rotate(90deg)}
+.pg summary b{font-size:16.5px;flex:1}
+.pg summary span{font-size:13px;color:var(--mut)}
+.pg summary p{margin:0;width:100%;font-size:13.5px;color:var(--mut);padding-left:18px}
+.pg ul{list-style:none;margin:0;padding:0 8px 8px}
+.pi{display:flex;align-items:flex-start;gap:6px;border-top:1px solid var(--line);padding:4px 0}
+.pi label{flex:1;display:flex;gap:10px;align-items:flex-start;padding:8px;cursor:pointer;border-radius:10px}
+.pi input{width:20px;height:20px;margin:2px 0 0;flex:none;accent-color:var(--rasp)}
+.pi label>span{display:flex;flex-direction:column;font-size:14.5px;line-height:1.4}
+.pi b{font-size:15.5px}
+.pi small{font-size:13px;color:var(--mut);margin-top:2px}
+.pi .due{font-weight:700;color:var(--ink)}
+.pi .late{font-weight:700;color:#6b4a00;background:#fff1c7;border-radius:999px;padding:0 7px}
+.pi.done b,.pi.done .pp{text-decoration:line-through;opacity:.6}
+.pv{flex:none;align-self:center;font-size:13.5px;font-weight:500;padding:8px 6px;text-underline-offset:2px}
+.pnone{padding:4px 16px 14px;font-size:14px;color:var(--mut);margin:0}
+@media(max-width:600px){
+.plan{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;margin:0;border-radius:0}
+.ph{padding:10px 10px 10px 16px;padding-top:max(10px,env(safe-area-inset-top))}.ph h2{font-size:22px}
+.pctl{padding:12px 14px 0}.pbody{padding:0 14px 20px;padding-bottom:max(20px,env(safe-area-inset-bottom))}
+.pg summary{padding:11px 12px}.pg ul{padding:0 4px 6px}.pi label{padding:8px 6px}
+.hrow .pbtn{order:3}
+.pctl .sel>span{display:none}.pctl .sel{padding-left:6px}
+}
 </style>
 </head>
 <body>
 <header class="hero band">
   <div class="wrap">
     <div class="txt">
-      <div class="hrow"><div class="cc" role="group" aria-label="Country"><button data-cc="sg" aria-pressed="true">Singapore</button><button data-cc="my" aria-pressed="false">Malaysia</button></div><button class="shs" id="shareSite" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>Share<span class="lg">&nbsp;this site</span></button></div>
+      <div class="hrow"><div class="cc" role="group" aria-label="Country"><button data-cc="sg" aria-pressed="true">Singapore</button><button data-cc="my" aria-pressed="false">Malaysia</button></div><button class="shs" id="shareSite" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>Share<span class="lg">&nbsp;this site</span></button><button class="pbtn" id="planBtn" type="button" aria-haspopup="dialog"><span aria-hidden="true">🎂</span>Plan my birthday</button></div>
       <h1 id="h1">Singapore birthday perks</h1>
       <p class="lede">Free cakes, drinks, buffets, park entry and vouchers you can claim in your birthday month, with how to claim each one and where the info came from.</p>
       <div class="stats" id="stats"></div>
@@ -267,6 +323,19 @@ main.band{padding:14px max(4vw,12px) 24px}
     <p>Not affiliated with any brand. Terms, amounts and tiers can change without notice.</p>
   </div>
 </footer>
+
+<dialog class="plan" id="plan" aria-labelledby="planH">
+  <form method="dialog" class="ph"><h2 id="planH">Plan my birthday</h2><button class="px" aria-label="Close">✕</button></form>
+  <div class="pctl">
+    <label class="sel"><span>Birthday month</span><select id="pM" aria-label="Birthday month"><option value="">Choose your birthday month…</option><option value="1">January</option><option value="2">February</option><option value="3">March</option><option value="4">April</option><option value="5">May</option><option value="6">June</option><option value="7">July</option><option value="8">August</option><option value="9">September</option><option value="10">October</option><option value="11">November</option><option value="12">December</option></select></label>
+    <label class="sel"><span>Country</span><select id="pC" aria-label="Country"><option value="sg">Singapore</option><option value="my">Malaysia</option></select></label>
+  </div>
+  <div class="pbody">
+    <p class="psum" id="pSum"></p>
+    <div class="popt" id="pOpt" hidden><label class="tog"><input type="checkbox" id="pSaved"> Only My list</label><label class="tog"><input type="checkbox" id="pFree"> Free to join</label><button class="shb" id="pCal" type="button">📅 Add reminder to calendar</button></div>
+    <div id="pList"></div>
+  </div>
+</dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH" crossorigin=""></script>
@@ -573,13 +642,21 @@ const esc=t=>String(t).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const $=id=>document.getElementById(id);
 const CC={sg:{S:S_SG,D:D_SG,P:P_SG,h1:"Singapore birthday perks",checked:"Last checked 11 December 2026.",ph:"Search a brand or perk, e.g. buffet, cake, Starbucks",tips:"\n      <div><h3>Sign up early</h3><p>Many programmes need your birth date on file before the month starts (use the Sign-up filter to see which), or a first purchase beforehand (Starbucks, Boost, Plain Vanilla, Gelatissimo, Yo-Chi).</p></div>\n      <div><h3>Bring photo ID</h3><p>Expect to show NRIC, passport or another ID with your birth date, and the member card or app.</p></div>\n      <div><h3>Watch the window</h3><p>Most perks run the whole birthday month, but some are birthday-day only (Swensen's), birthday \u00b11 day (Ikkousha) or \u00b114 days (Boost).</p></div>\n      <div><h3>Read the catch</h3><p>Group buffets need paying friends, vouchers have minimum spends, and a few programmes charge a joining fee. The labels on each coupon flag these.</p></div>",foot:"Compiled from brand pages and Singapore deal roundups published in 2026. Each coupon links its source and the date that source was last updated. \"Recently confirmed\" means a brand page or at least one roundup updated from October 2026 onward; \"Check first\" means the only source is older or sources disagree."},my:{S:S_MY,D:D_MY,P:P_MY,h1:"Malaysia birthday perks",checked:"Last checked 12 December 2026.",ph:"Search a brand or perk, e.g. buffet, cake, Zoo Negara",tips:"\n      <div><h3>Sign up early</h3><p>Many apps need your birthday on file before the month starts (use the Sign-up filter to see which), or a first purchase beforehand (Boost Juice, llaollao, i-City needs 30 days).</p></div>\n      <div><h3>Bring your MyKad</h3><p>Expect to show MyKad, MyKid or a passport with your birth date. Free entry at Zoo Negara and KL Tower is for Malaysian citizens.</p></div>\n      <div><h3>Watch the window</h3><p>Most perks run the whole birthday month, but some are birthday-day only (Potato Corner, Bar BQ Plaza), \u00b11 day (Ah Cheng Laksa) or after your birthday only (Zoo Negara).</p></div>\n      <div><h3>Read the catch</h3><p>Hotpot and buffet deals need paying friends, vouchers have minimum spends, and a few cards charge a joining fee or top-up. The labels on each coupon flag these.</p></div>",foot:"Compiled from Malaysian deal roundups and brand pages published 2024 to 2026. Each coupon links its source and the date that source was last updated. \"Recently confirmed\" means at least one roundup or brand page updated from October 2026 onward lists the perk; \"Check first\" means the only sources are older, thin or disagree."}};
 let S,D,P={},cc="sg";
+/* visitor's own data: saved perks, planner month and ticks (localStorage "sgbday-me") */
+let ME={m:0,saved:{},done:{},ps:false,pf:false};
+try{const x=JSON.parse(localStorage.getItem("sgbday-me")||"null");if(x&&typeof x==="object")ME={m:+x.m>=1&&+x.m<=12?+x.m:0,saved:x.saved&&typeof x.saved==="object"?x.saved:{},done:x.done&&typeof x.done==="object"?x.done:{},ps:!!x.ps,pf:!!x.pf}}catch(e){}
+const saveME=()=>{try{localStorage.setItem("sgbday-me",JSON.stringify(ME))}catch(e){}};
+const lst=k=>Array.isArray(ME[k][cc])?ME[k][cc]:(ME[k][cc]=[]);
+const isSaved=b=>lst("saved").includes(b);
+const isDone=b=>lst("done").includes(b);
+const flip=(k,b)=>{const a=lst(k),i=a.indexOf(b);if(i<0)a.push(b);else a.splice(i,1);saveME();return i<0};
 let cat="all";
 const st=$("stats"),chips=$("chips");
 const setup=()=>{
 const nFree=D.filter(d=>d.f&&d.n).length;
 st.innerHTML=[[D.length,"perks listed"],[Object.keys(C).length,"categories"],[nFree,"free to join, no min spend"]].map(([v,l])=>`<div class="stat"><b>${v}</b><span>${l}</span></div>`).join("");
 const counts={};D.forEach(d=>counts[d.c]=(counts[d.c]||0)+1);
-chips.innerHTML=`<button class="chip" data-c="all" aria-pressed="${cat==="all"}">All<i>${D.length}</i></button>`+Object.entries(C).map(([k,v])=>`<button class="chip" data-c="${k}" aria-pressed="${cat===k}">${esc(v)}<i>${counts[k]||0}</i></button>`).join("");
+chips.innerHTML=`<button class="chip" data-c="all" aria-pressed="${cat==="all"}">All<i>${D.length}</i></button><button class="chip sv" data-c="saved" aria-pressed="${cat==="saved"}">♥ My list<i id="svN">${lst("saved").length}</i></button>`+Object.entries(C).map(([k,v])=>`<button class="chip" data-c="${k}" aria-pressed="${cat===k}">${esc(v)}<i>${counts[k]||0}</i></button>`).join("");
 };
 const setCC=(c,keep)=>{cc=CC[c]?c:"sg";const x=CC[cc];S=x.S;D=x.D;P=x.P||{};if(!keep)cat="all";
 $("h1").textContent=x.h1;$("checked").textContent=x.checked;$("q").placeholder=x.ph;$("tips").innerHTML=x.tips;$("foot").textContent=x.foot;
@@ -593,8 +670,12 @@ const PINSVG='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentCol
 
 const pinBtn=d=>{if(!hasMap)return "";const n=(P[d.b]||[]).length;if(!n)return "";const on=focus===d.b;return `<button class="pinb${on?" on":""}" type="button" data-pin="${esc(d.b)}" aria-pressed="${on}">${PINSVG}${on?"Back to all perks":n>1?`Show ${n} places on map`:"Show on map"}</button>`};
 const SHSVG='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>';
+const HSVG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.3S3.5 15.2 3.5 9.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 8.5 1.6c0 6-8.5 11.1-8.5 11.1z"/></svg>';
+const heartBtn=d=>{const on=isSaved(d.b);return `<button class="ib hb" type="button" data-save="${esc(d.b)}" aria-pressed="${on}" aria-label="Save ${esc(d.b)} to My list" title="${on?"Saved to My list":"Save to My list"}">${HSVG}</button>`};
+/* "Report an issue": opens a prefilled GitHub issue form (.github/ISSUE_TEMPLATE/perk-report.yml) */
+const repURL=d=>"https://github.com/aliaabdulaziz/birthday/issues/new?"+new URLSearchParams({template:"perk-report.yml",title:"Perk report: "+d.b+" ("+where()+")",perk:d.b+": "+d.p,country:where(),link:perkURL(d)}).toString();
 const shareBtn=d=>`<button class="shb" type="button" data-share="${esc(d.b)}" aria-label="Share ${esc(d.b)} perk">${SHSVG}Share</button>`;
-const card=d=>`<article class="cp" id="${slug(d.b)}"><div class="top"><div class="cat"><span>${esc(C[d.c])}</span><span class="flag ${d.ok?"ok":""}">${d.ok?"Recently confirmed":"Check first"}</span><button class="ib" type="button" data-src aria-expanded="false" aria-controls="src-${slug(d.b)}" aria-label="Sources for ${esc(d.b)}" title="Sources">${ISVG}</button></div><div class="src" id="src-${slug(d.b)}" hidden><b>Source${d.s.length>1?"s":""}</b>${d.s.map(k=>`<a href="${esc(S[k][1])}" target="_blank" rel="noopener">${esc(S[k][0])}</a>`).join("")}</div><h3>${esc(d.b)}</h3><p class="perk">${esc(d.p)}</p><dl><dt>Claim</dt><dd>${esc(d.h)}</dd><dt>Catch</dt><dd>${esc(d.k)}</dd><dt>When</dt><dd>${esc(d.w)}</dd></dl><div class="tags">${d.f?'<span class="tag go">Free to join</span>':'<span class="tag ah">Fee or criteria to join</span>'}${d.n?'<span class="tag go">No spend needed</span>':'<span class="tag ah">Spend needed</span>'}${utag(d)}</div><div class="acts">${pinBtn(d)}${shareBtn(d)}</div></div></article>`;
+const card=d=>`<article class="cp" id="${slug(d.b)}"><div class="top"><div class="cat"><span>${esc(C[d.c])}</span><span class="flag ${d.ok?"ok":""}">${d.ok?"Recently confirmed":"Check first"}</span>${heartBtn(d)}<button class="ib" type="button" data-src aria-expanded="false" aria-controls="src-${slug(d.b)}" aria-label="Sources for ${esc(d.b)}" title="Sources">${ISVG}</button></div><div class="src" id="src-${slug(d.b)}" hidden><b>Source${d.s.length>1?"s":""}</b>${d.s.map(k=>`<a href="${esc(S[k][1])}" target="_blank" rel="noopener">${esc(S[k][0])}</a>`).join("")}</div><h3>${esc(d.b)}</h3><p class="perk">${esc(d.p)}</p><dl><dt>Claim</dt><dd>${esc(d.h)}</dd><dt>Catch</dt><dd>${esc(d.k)}</dd><dt>When</dt><dd>${esc(d.w)}</dd></dl><div class="tags">${d.f?'<span class="tag go">Free to join</span>':'<span class="tag ah">Fee or criteria to join</span>'}${d.n?'<span class="tag go">No spend needed</span>':'<span class="tag ah">Spend needed</span>'}${utag(d)}</div><div class="acts">${pinBtn(d)}${shareBtn(d)}<a class="rep" href="${esc(repURL(d))}" target="_blank" rel="noopener">Report an issue</a></div></div></article>`;
 const hasMap=typeof L!=="undefined"&&typeof L.markerClusterGroup==="function";
 const BOUNDS={sg:[[1.21,103.6],[1.47,104.04]],my:[[0.85,99.6],[7.4,119.3]]};
 let map=null,cl=null,showMap=true,base=[];
@@ -608,7 +689,7 @@ const list=()=>{
   if(geoOn()){const bd=map.getBounds(),any=$("fAny").checked;r=base.filter(d=>P[d.b]&&P[d.b].some(x=>bd.contains([x[0],x[1]])));if(any)r=r.concat(base.filter(d=>!P[d.b]))}
   $("grid").innerHTML=r.map(card).join("");
   $("empty").hidden=r.length>0;
-  $("emptyMsg").textContent=geoOn()&&base.length?"No perks with a pin in this map area. Zoom out or move the map.":"No perks match.";
+  $("emptyMsg").textContent=geoOn()&&base.length?"No perks with a pin in this map area. Zoom out or move the map.":cat==="saved"&&!lst("saved").length?"Nothing in My list yet. Tap the ♡ on a perk to save it here.":"No perks match.";
   $("count").textContent=`Showing ${r.length} of ${D.length}`+(geoOn()?` · ${r.filter(d=>P[d.b]).length} with a pin in view`:"");
 };
 const pinIcon=hasMap?L.divIcon({className:"pin",iconSize:[18,18]}):null;
@@ -616,7 +697,7 @@ const drawPins=()=>{if(!map)return;cl.clearLayers();const ms=[];(focus?base.filt
 const render=()=>{
   const q=$("q").value.trim().toLowerCase();
   const fF=$("fFree").checked,fN=$("fNoMin").checked,fO=$("fOk").checked,fU=$("fU").value,fA=$("fAny").checked;
-  base=D.filter(d=>(cat==="all"||d.c===cat)&&(!fF||d.f)&&(!fN||d.n)&&(!fO||d.ok)&&(!fU||(fU==="now"?(d.u==="now"||d.u==="none"):d.u===fU))&&(!q||(d.b+" "+d.p+" "+d.h+" "+d.k+" "+C[d.c]).toLowerCase().includes(q))).sort((a,b)=>a.b.localeCompare(b.b));
+  base=D.filter(d=>(cat==="all"||(cat==="saved"?isSaved(d.b):d.c===cat))&&(!fF||d.f)&&(!fN||d.n)&&(!fO||d.ok)&&(!fU||(fU==="now"?(d.u==="now"||d.u==="none"):d.u===fU))&&(!q||(d.b+" "+d.p+" "+d.h+" "+d.k+" "+C[d.c]).toLowerCase().includes(q))).sort((a,b)=>a.b.localeCompare(b.b));
   if(focus&&!base.some(d=>d.b===focus))focus=null;
   setFocusUI();drawPins();list();
   try{history.replaceState(null,"","#"+cc)}catch(e){}
@@ -632,7 +713,7 @@ const findPerk=(c,k)=>k&&CC[c]?CC[c].D.find(d=>slug(d.b)==="cp-"+k):null;
 const hp=parseHash(),hc=hp.c;
 const startCC=CC[hc]?hc:(s&&CC[s.cc]?s.cc:"sg");
 const deep=findPerk(hc,hp.k);
-if(s&&!deep&&(s.cc||"sg")===startCC){cat=C[s.cat]?s.cat:"all";$("q").value=s.q||"";$("fFree").checked=!!s.fF;$("fNoMin").checked=!!s.fN;$("fOk").checked=!!s.fO;$("fU").value=["now","none","ahead"].includes(s.fU)?s.fU:"";if(s.fA===false)$("fAny").checked=false}
+if(s&&!deep&&(s.cc||"sg")===startCC){cat=C[s.cat]||s.cat==="saved"?s.cat:"all";$("q").value=s.q||"";$("fFree").checked=!!s.fF;$("fNoMin").checked=!!s.fN;$("fOk").checked=!!s.fO;$("fU").value=["now","none","ahead"].includes(s.fU)?s.fU:"";if(s.fA===false)$("fAny").checked=false}
 if(s&&s.mh)showMap=false;
 const fBtn=$("fBtn"),barEl=document.querySelector(".bar");
 const nAct=()=>{const n=["fFree","fNoMin","fOk"].filter(id=>$(id).checked).length+($("fU").value?1:0)+($("fAny").checked||$("anyLab").hidden?0:1);$("fN").hidden=!n;$("fN").textContent=n};
@@ -661,7 +742,7 @@ setShow(hasMap&&showMap);nAct();
 /* sharing */
 const SITE=/^https?:$/.test(location.protocol)?location.origin+location.pathname:"https://birthday.hungryalia.workers.dev/";
 const perkURL=d=>SITE+"#"+cc+"/"+slug(d.b).slice(3);
-let toastT=0;const toast=m=>{const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("on"),3200)};
+let toastT=0;const toast=m=>{const t=$("toast"),dg=$("plan");(dg&&dg.open?dg:document.body).appendChild(t);t.textContent=m;t.classList.add("on");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("on"),3200)};
 const copyText=async s=>{try{await navigator.clipboard.writeText(s);return true}catch(e){const ta=document.createElement("textarea");ta.value=s;ta.setAttribute("readonly","");ta.style.cssText="position:fixed;opacity:0";document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand("copy")}catch(e2){}ta.remove();return ok}};
 const shareIt=async(title,text,url)=>{
   if(navigator.share&&matchMedia("(pointer:coarse)").matches){try{await navigator.share({title,text,url});return}catch(e){if(e.name==="AbortError")return}}
@@ -676,11 +757,73 @@ const openPerk=d=>{
   if(hasMap){const n=(P[d.b]||[]).length;if(n&&!showMap)setShow(true);focus=d.b;setFocusUI();drawPins();list();if(n)map.fitBounds(L.latLngBounds(P[d.b].map(x=>[x[0],x[1]])).pad(.15),{maxZoom:16})}
   setTimeout(()=>{const el=document.getElementById(slug(d.b));if(!el)return;el.scrollIntoView({behavior:"smooth",block:"center"});el.classList.remove("deep");void el.offsetWidth;el.classList.add("deep")},250);
 };
-addEventListener("hashchange",()=>{const h=parseHash();if(!h.c)return;const d=findPerk(h.c,h.k);
+addEventListener("hashchange",()=>{if(location.hash==="#plan"){openPlan();return}const h=parseHash();if(!h.c)return;if(h.k==="plan"){if(h.c!==cc){setCC(h.c);render()}openPlan();return}const d=findPerk(h.c,h.k);
   if(d){if(h.c!==cc)setCC(h.c);$("reset").click();openPerk(d);return}
   if(h.c!==cc){setCC(h.c);render()}});
 render();
 if(deep)openPerk(deep);
+/* my list */
+$("grid").addEventListener("click",e=>{const b=e.target.closest("[data-save]");if(!b)return;const on=flip("saved",b.dataset.save);
+  b.setAttribute("aria-pressed",on);b.title=on?"Saved to My list":"Save to My list";b.classList.remove("pop");if(on){void b.offsetWidth;b.classList.add("pop")}
+  $("svN").textContent=lst("saved").length;
+  toast(on?"Saved to My list ♥":"Removed from My list");
+  if(cat==="saved")render()});
+/* planner */
+const MN=["January","February","March","April","May","June","July","August","September","October","November","December"];
+const DOW=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+const fmt=(x,w)=>(w?DOW[x.getDay()]+" ":"")+x.getDate()+" "+MN[x.getMonth()].slice(0,w?99:3)+(w?" "+x.getFullYear():"");
+const pdlg=$("plan"),pOpen={a:true,b:true,c:true,d:false};
+/* days before the 1st of the birthday month to sign up by, read from the lead-time note */
+const leadDays=d=>{const t=d.ul||"";let r=t.match(/(\d+)\+?\s*days?\s+before your birthday month/i);if(r)return +r[1];r=t.match(/(\d+)\+?\s*weeks?\s+before/i);if(r)return 7*r[1];r=t.match(/(\d+)\+?\s*days?\s+before/i);if(r)return +r[1];return 1};
+let planItems=[];
+const plan=()=>{
+  $("pM").value=ME.m||"";$("pC").value=cc;$("pSaved").checked=ME.ps;$("pFree").checked=ME.pf;
+  const sum=$("pSum"),pl=$("pList");$("pOpt").hidden=!ME.m;
+  if(!ME.m){sum.innerHTML="Pick your birthday month and you’ll get a checklist of what to sign up for, and by when.";pl.innerHTML="";planItems=[];return}
+  const now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate()),m=ME.m-1;
+  const inMonth=m===now.getMonth(),y=now.getFullYear()+(m<now.getMonth()?1:0),start=new Date(y,m,1);
+  const days=Math.round((start-today)/864e5);
+  let pool=D.filter(d=>(!ME.ps||isSaved(d.b))&&(!ME.pf||d.f));
+  const it=pool.map(d=>{const g=d.u==="ahead"?"a":d.u==="now"?"c":d.u==="none"?"d":"b";const due=g==="a"||g==="b"?new Date(y,m,1-leadDays(d)):null;return{d,g,due,late:due&&due<today}});
+  planItems=it;
+  const G=[["a","Sign up before the deadline","These only work if you join ahead."],["b","Sign up early to be safe","Sign-up timing isn’t stated, so join before your month starts."],["c","Join any time, even in your birthday month","Some need a first purchase or a day’s notice; see the note."],["d","No sign-up: just bring ID","Walk in with photo ID showing your birth date."]];
+  const todo=it.filter(x=>(x.g==="a"||x.g==="b")&&!x.late&&!isDone(x.d.b));
+  const lastDue=todo.length?todo.reduce((a,x)=>x.due>a?x.due:a,todo[0].due):null,first=todo.length?todo.reduce((a,x)=>x.due<a.due?x:a,todo[0]):null;
+  const nm=MN[m];
+  let s=inMonth?`It’s your birthday month! 🎉 Everything in the last two groups can still be claimed in ${nm}. Perks you had to join ahead are marked for next year, so sign up now and you’re set.`
+    :`Your birthday month starts on <b>${fmt(start,1)}</b>, in ${days} day${days===1?"":"s"}. `+(todo.length?(()=>{const na=todo.filter(x=>x.g==="a").length,nb=todo.length-na,pl=n=>n+" perk"+(n>1?"s":"");return `Sign up by <b>${fmt(lastDue)}</b> for `+(na?`<b>${pl(na)}</b> that must be joined ahead`+(nb?`, plus ${pl(nb)} with unclear timing to be safe`:""):`${pl(nb)} with unclear timing, to be safe`)+(first&&first.due<lastDue?`. The earliest deadline is ${fmt(first.due)} (${esc(first.d.b)}).`:".")})():`Nothing left to sign up for ahead. 🎉`);
+  sum.innerHTML=s;
+  const item=x=>{const d=x.d,dn=isDone(d.b);const note=[x.late?`<span class="late">${inMonth?"Too late this year":"Deadline passed"}, sign up for next year</span>`:x.due?`<span class="due">Sign up by ${fmt(x.due)}</span>`:"",d.ul?esc(d.ul):""].filter(Boolean).join(" · ");
+    return `<li class="pi${dn?" done":""}"><label><input type="checkbox" data-done="${esc(d.b)}"${dn?" checked":""}><span><b>${esc(d.b)}</b><span class="pp">${esc(d.p)}</span>${note?`<small>${note}</small>`:""}</span></label><a class="pv" href="#${cc}/${slug(d.b).slice(3)}">View</a></li>`};
+  pl.innerHTML=G.map(([k,h,p])=>{const xs=it.filter(x=>x.g===k).sort((a,b)=>(a.due&&b.due?a.due-b.due:0)||a.d.b.localeCompare(b.d.b));const n=xs.filter(x=>isDone(x.d.b)).length;
+    return `<details class="pg" data-g="${k}"${pOpen[k]?" open":""}><summary><b>${h}</b><span>${xs.length?(k==="d"?xs.length+" perk"+(xs.length>1?"s":""):`${n} of ${xs.length} done`):"none"}</span><p>${p}</p></summary>${xs.length?`<ul>${xs.map(item).join("")}</ul>`:`<p class="pnone">${ME.ps?"None from My list in this group.":"None in this group."}</p>`}</details>`}).join("");
+};
+const openPlan=()=>{plan();if(pdlg.open)return;if(pdlg.showModal)pdlg.showModal();else pdlg.setAttribute("open","")};
+$("planBtn").addEventListener("click",openPlan);
+pdlg.addEventListener("click",e=>{if(e.target===pdlg)pdlg.close();if(e.target.closest(".pv"))pdlg.close()});
+$("pList").addEventListener("toggle",e=>{const g=e.target.dataset&&e.target.dataset.g;if(g)pOpen[g]=e.target.open},true);
+$("pList").addEventListener("change",e=>{const b=e.target.closest("[data-done]");if(!b)return;flip("done",b.dataset.done);const sc=$("pList").parentNode.scrollTop;plan();$("pList").parentNode.scrollTop=sc});
+$("pM").addEventListener("change",e=>{ME.m=+e.target.value||0;saveME();plan()});
+$("pSaved").addEventListener("change",e=>{ME.ps=e.target.checked;saveME();plan()});
+$("pFree").addEventListener("change",e=>{ME.pf=e.target.checked;saveME();plan()});
+$("pC").addEventListener("change",e=>{if(e.target.value===cc)return;setCC(e.target.value);render();plan()});
+/* calendar reminder: one all-day event on the earliest sign-up deadline, listing what to join */
+$("pCal").addEventListener("click",()=>{
+  const now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  const xs=planItems.filter(x=>x.due&&!x.late&&!isDone(x.d.b)).sort((a,b)=>a.due-b.due);
+  if(!xs.length){toast("Nothing to sign up for ahead, so no reminder needed.");return}
+  let day=new Date(xs[0].due);day.setDate(day.getDate()-7);if(day<today)day=today;
+  const ymd=x=>x.getFullYear()+String(x.getMonth()+1).padStart(2,"0")+String(x.getDate()).padStart(2,"0");
+  const nx=new Date(day);nx.setDate(nx.getDate()+1);
+  const e=s=>String(s).replace(/\\/g,"\\\\").replace(/[;,]/g,m=>"\\"+m).replace(/\n/g,"\\n");
+  const url=SITE+"#"+cc+"/plan";
+  const desc="Sign up for these before your birthday month ("+MN[ME.m-1]+"):\n"+xs.map(x=>"• "+x.d.b+" (by "+fmt(x.due)+"): "+x.d.p).join("\n")+"\n\nYour checklist: "+url;
+  const fold=l=>{let o="";while(l.length>73){o+=l.slice(0,73)+"\r\n ";l=l.slice(73)}return o+l};
+  const ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Birthday perks//EN","CALSCALE:GREGORIAN","BEGIN:VEVENT","UID:bday-"+cc+"-"+ymd(day)+"-"+Date.now()+"@birthday-perks","DTSTAMP:"+new Date().toISOString().replace(/[-:]/g,"").slice(0,15)+"Z","DTSTART;VALUE=DATE:"+ymd(day),"DTEND;VALUE=DATE:"+ymd(nx),"SUMMARY:"+e("🎂 Sign up for birthday perks ("+xs.length+")"),"DESCRIPTION:"+e(desc),"URL:"+url,"BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:"+e("Sign up for birthday perks"),"TRIGGER:PT9H","END:VALARM","END:VEVENT","END:VCALENDAR"].map(fold).join("\r\n");
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([ics],{type:"text/calendar"}));a.download="birthday-perks-reminder.ics";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);
+  toast("Reminder for "+fmt(day,1)+" downloaded. Open it to add it to your calendar.");
+});
+if(hp.k==="plan"||location.hash==="#plan")openPlan();
 /* cake decorations */
 const ns="http://www.w3.org/2000/svg";
 let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
