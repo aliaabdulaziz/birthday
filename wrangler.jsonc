@@ -1,0 +1,11 @@
+{
+  // Cloudflare Worker that serves the static site in ./public
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "birthday",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./public"
+  },
+  // Needed by `wrangler preview`, which Cloudflare Workers Builds runs for pull requests
+  "previews": {}
+}
