@@ -634,5 +634,7 @@ $("confetti").innerHTML=Array.from({length:42},()=>{const x=rnd()*400,y=rnd()*23
 $("candles").innerHTML=[140,175,210,245].map((x,i)=>`<rect x="${x}" y="66" width="12" height="48" rx="3" fill="${i%2?"#ffc93c":"#7fe0d2"}"/><rect x="${x}" y="66" width="5" height="48" rx="2" fill="#fff" opacity=".35"/><path class="flame" style="animation-delay:${i*.2}s" d="M${x+6} 40 q9 14 0 24 q-9 -10 0 -24z" fill="#ffe27a"/><path d="M${x+6} 52 q4 6 0 11 q-4 -5 0 -11z" fill="#ff8a3d"/>`).join("");
 }
 </script>
+<!-- Cloudflare Web Analytics: cookie-free page view counts. Token comes from Cloudflare dashboard > Analytics & Logs > Web Analytics -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "4facbea46da54019bca27e6e9ae59bfc"}'></script>
 </body>
 </html>
