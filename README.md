@@ -4,19 +4,19 @@ A single-page website listing birthday freebies and discounts in **Singapore** a
 
 **Live site:** https://birthdaylah.com
 
-- Singapore: https://birthdaylah.com/#sg (73 perks, last checked 11 Dec 2026)
-- Malaysia: https://birthdaylah.com/#my (71 perks, last checked 12 Dec 2026)
+- Singapore: https://birthdaylah.com/ (73 perks, last checked 11 Dec 2026)
+- Malaysia: https://birthdaylah.com/my (71 perks, last checked 12 Dec 2026)
 
 ## Features
 
-- **Country switch** in the hero, also selectable with the `#sg` / `#my` URL hash.
+- **Country switch** in the hero, also selectable by address: `/` is Singapore and `/my` is Malaysia. The Worker serves `/my` as the same page with Malaysia titles, description and canonical link (HTMLRewriter in `src/worker.js`), so search engines index it separately. Older `#sg` / `#my` links still work.
 - **Category filter** (cafés, desserts, fast food, restaurants, attractions, retail, beauty, banks, hotels) and free-text search.
 - **Toggles** for "Free to join", "No min spend" and "Recently confirmed".
 - **Sign-up timing** tag on each coupon, plus a "Sign-up" filter: Any timing / Can still join this month (includes no sign-up needed) / No sign-up needed / Must join ahead. Useful because some programmes only give the perk if you joined before your birthday month.
 - Your last country, category, search, toggles and sign-up filter are remembered in `localStorage` (key `sgbday`).
-- **Sharing**: each coupon has a Share button that opens the phone's share sheet (or copies the text and link on desktop). The link is `#<country>/<perk>`, e.g. `#sg/swensen-s` (the perk part is the brand name lowercased with non-alphanumerics turned into `-`). Opening it shows only that perk, with its pins on the map. A "Share this site" button sits next to the country switch.
+- **Sharing**: each coupon has a Share button that opens the phone's share sheet (or copies the text and link on desktop). The link is `/#<perk>` or `/my#<perk>`, e.g. `/#swensen-s` (older `#sg/<perk>` links still work, and the address bar keeps the perk while it is shown) (the perk part is the brand name lowercased with non-alphanumerics turned into `-`). Opening it shows only that perk, with its pins on the map. A "Share this site" button sits next to the country switch.
 - **Link previews**: Open Graph tags plus `public/og.png` (1200×630) so links preview nicely in WhatsApp and other chats.
-- **Plan my birthday**: a button in the hero (or `#sg/plan`, `#my/plan`, `#plan`) opens a checklist. Pick your birthday month and country and perks are grouped into: sign up before the deadline (`u: "ahead"`), sign up early to be safe (no `u`), join any time (`u: "now"`) and no sign-up (`u: "none"`). Deadlines default to the day before the month starts; a lead time in `ul` like "30+ days before your birthday month" or "2+ weeks before" moves it earlier. Ticks, month and filters are kept in `localStorage` (key `sgbday-me`). "Add reminder to calendar" downloads an `.ics` event a week before the earliest deadline.
+- **Plan my birthday**: a button in the hero (or `/#plan`, `/my#plan`) opens a checklist. Pick your birthday month and country and perks are grouped into: sign up before the deadline (`u: "ahead"`), sign up early to be safe (no `u`), join any time (`u: "now"`) and no sign-up (`u: "none"`). Deadlines default to the day before the month starts; a lead time in `ul` like "30+ days before your birthday month" or "2+ weeks before" moves it earlier. Ticks, month and filters are kept in `localStorage` (key `sgbday-me`). "Add reminder to calendar" downloads an `.ics` event a week before the earliest deadline.
 - **My list**: a heart on each coupon saves it (per country, `localStorage` key `sgbday-me`); the "♥ My list" chip shows only saved perks, and the planner can filter to them.
 - **Report an issue**: each coupon has a link that opens a short form (what's wrong + optional note, no sign-in). It posts to `/api/report` on the Worker (`src/worker.js`), which checks Cloudflare Turnstile, rate-limits per IP (5/min) and opens a GitHub issue with a fine-grained token. Until the Worker is configured (see below), the link falls back to a prefilled GitHub issue form (`.github/ISSUE_TEMPLATE/perk-report.yml`).
 - No build step, no dependencies: everything (HTML, CSS, JS and data) lives in `public/index.html`; `src/worker.js` only handles `/api/report`.
@@ -117,3 +117,10 @@ The report form needs four settings on the `birthday` Worker. Until all four exi
 | `GITHUB_TOKEN` | secret | same place; a fine-grained token with **Issues: Read and write** on this repo only |
 
 Add the two secrets under both **Production** and **Previews Base** if you want to test on PR previews (Previews Base only applies to previews created afterwards). The Turnstile widget (site key in `wrangler.jsonc`) needs the hostnames `birthdaylah.com`, `www.birthdaylah.com` and `hungryalia.workers.dev` (the last covers PR previews).
+
+## Site plumbing
+
+- `public/_headers` sets security headers (HSTS, CSP, nosniff, Referrer-Policy, Permissions-Policy, no framing) on static files; `src/worker.js` sets the same ones on `/my` and `/api/*`. If you add a new outside script, font, image or iframe host, add it to the CSP in both places.
+- `www.birthdaylah.com` sends visitors to `birthdaylah.com` with a small script at the top of `index.html` and is marked `noindex`. For a server-side 301, add a Cloudflare Redirect Rule (www to apex).
+- Leaflet loads from unpkg only when the map box comes near the screen (or not at all while the map is hidden), so the list shows first.
+- `favicon.ico`, `favicon.svg`, `apple-touch-icon.png`, `robots.txt` and `sitemap.xml` are in `public/`.
