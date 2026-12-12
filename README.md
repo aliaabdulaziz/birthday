@@ -12,7 +12,8 @@ A single-page website listing birthday freebies and discounts in **Singapore** a
 - **Country switch** in the hero, also selectable with the `#sg` / `#my` URL hash.
 - **Category filter** (cafés, desserts, fast food, restaurants, attractions, retail, beauty, banks, hotels) and free-text search.
 - **Toggles** for "Free to join", "No min spend" and "Recently confirmed".
-- Your last country, category, search and toggles are remembered in `localStorage` (key `sgbday`).
+- **Sign-up timing** tag on each coupon, plus a "Sign-up" filter: Any timing / Can still join this month (includes no sign-up needed) / No sign-up needed / Must join ahead. Useful because some programmes only give the perk if you joined before your birthday month.
+- Your last country, category, search, toggles and sign-up filter are remembered in `localStorage` (key `sgbday`).
 - No build step, no dependencies: everything (HTML, CSS, JS and data) lives in `public/index.html`.
 
 ## Repository layout
@@ -37,6 +38,8 @@ Each perk in `D_SG` / `D_MY` looks like:
 
 ```js
 {b:"Starbucks",            // brand
+ u:"ahead",                // sign-up timing (optional, see below)
+ ul:"Birth date on account before the month starts", // lead-time note (optional)
  c:"drink",                // category key from C
  p:"Free cake slice ...",  // the perk
  h:"Starbucks Rewards ...",// how to claim
@@ -48,6 +51,17 @@ Each perk in `D_SG` / `D_MY` looks like:
  s:["ml","ms"]}            // source keys from S_SG / S_MY
 ```
 
+### Sign-up timing (`u`, `ul`)
+
+| `u` | Tag shown | Meaning |
+| --- | --- | --- |
+| `"none"` | No sign-up needed | Just show ID on the day |
+| `"now"` | Can still join this month | Joining during the birthday month still gets the perk |
+| `"ahead"` | Must join ahead | Must be a member (or have the birth date on file) before the month; `ul` says how far ahead |
+| *(missing)* | Sign-up timing not stated | Sources don't say |
+
+The "Can still join this month" filter shows both `"now"` and `"none"` perks. The filter value is saved as `fU` in localStorage.
+
 ### "Recently confirmed" vs "Check first"
 
 - **Recently confirmed** (`ok:1`): a brand page or at least one roundup updated **October 2026 or later** lists the perk with details.
@@ -57,7 +71,7 @@ Each perk in `D_SG` / `D_MY` looks like:
 
 1. Edit or add the object in `D_SG` / `D_MY`.
 2. If it uses a new source, add it to `S_SG` / `S_MY` with the month it was last updated in the label.
-3. Set `ok` using the rule above, and update the `checked` date in `CC` if you re-checked the whole list.
+3. Set `ok` and `u` (plus `ul` if there is a lead time) using the rules above, and update the `checked` date in `CC` if you re-checked the whole list.
 
 ## Deploying
 
