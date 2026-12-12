@@ -4,7 +4,7 @@ A single-page website listing birthday freebies and discounts in **Singapore** a
 
 **Live site:** https://birthdaylah.com
 
-- Singapore: https://birthdaylah.com/#sg (73 perks, last checked 11 Dec 2026)
+- Singapore: https://birthdaylah.com/#sg (73 perks, last checked 12 Dec 2026)
 - Malaysia: https://birthdaylah.com/#my (71 perks, last checked 12 Dec 2026)
 
 ## Features
