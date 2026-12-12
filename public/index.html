@@ -243,6 +243,25 @@ html:has(.plan[open]){overflow:hidden}
 .hrow .pbtn{order:3}
 .pctl .sel>span{display:none}.pctl .sel{padding-left:6px}
 }
+/* report form */
+.rform{display:flex;flex-direction:column;gap:12px;padding-top:14px}
+.rform .psum{margin:0}.rform .psum span{color:var(--mut);font-size:14.5px}
+.rform fieldset{border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.rform legend{font-weight:700;margin-bottom:6px;padding:0}
+.ropt{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:var(--card);box-shadow:0 0 0 1px var(--line);cursor:pointer;font-size:15px}
+.ropt:has(input:checked){box-shadow:0 0 0 2px var(--rasp)}
+.ropt input{width:19px;height:19px;margin:0;accent-color:var(--rasp)}
+.rnote{display:flex;flex-direction:column;gap:6px;font-weight:700}
+.rnote textarea{font:16px/1.45 "DM Sans",sans-serif;padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);resize:vertical;min-height:90px}
+.rnote:focus-within,.ropt:focus-within{outline:none}.ropt:has(input:focus-visible){outline:3px solid var(--sun)}.rnote textarea:focus{outline:3px solid var(--sun);outline-offset:1px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.rerr{margin:0;color:#b00035;font-weight:500}:root[data-theme=dark] .rerr{color:#ff7aa2}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .rerr{color:#ff7aa2}}
+.rerr[hidden]{display:none}
+.rform .pbtn{align-self:flex-start}.rform .pbtn[disabled]{opacity:.6;cursor:wait}
+.rfine{margin:0;font-size:13px;color:var(--mut)}
+.rdl{width:min(520px,calc(100vw - 32px))}
+@media(max-width:600px){.rdl{height:auto;max-height:94dvh;margin:auto 0 0;border-radius:18px 18px 0 0}}
 </style>
 </head>
 <body>
@@ -335,6 +354,19 @@ html:has(.plan[open]){overflow:hidden}
     <div class="popt" id="pOpt" hidden><label class="tog"><input type="checkbox" id="pSaved"> Only My list</label><label class="tog"><input type="checkbox" id="pFree"> Free to join</label><button class="shb" id="pCal" type="button">📅 Add reminder to calendar</button></div>
     <div id="pList"></div>
   </div>
+</dialog>
+<dialog class="plan rdl" id="rep" aria-labelledby="repH">
+  <form method="dialog" class="ph"><h2 id="repH">Report an issue</h2><button class="px" aria-label="Close">✕</button></form>
+  <form class="pbody rform" id="repForm" novalidate>
+    <p class="psum"><b id="repPerk"></b><br><span id="repOffer"></span></p>
+    <fieldset><legend>What’s wrong?</legend><label class="ropt"><input type="radio" name="problem" value="ended" required> The perk has ended</label><label class="ropt"><input type="radio" name="problem" value="changed"> The details have changed</label><label class="ropt"><input type="radio" name="problem" value="link"> A link is broken</label><label class="ropt"><input type="radio" name="problem" value="map"> The map location is wrong</label><label class="ropt"><input type="radio" name="problem" value="other"> Something else</label></fieldset>
+    <label class="rnote">Anything else? <span style="font-weight:400;color:var(--mut)">(optional)</span><textarea id="repNote" maxlength="1500" rows="3" placeholder="e.g. It’s now a $5 voucher, or the outlet has closed"></textarea></label>
+    <input class="hp" id="repHp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div id="repTs"></div>
+    <p class="rerr" id="repErr" role="alert" hidden></p>
+    <button class="pbtn" type="submit" id="repSend">Send report</button>
+    <p class="rfine">No sign-in needed. Please don’t include personal details.</p>
+  </form>
 </dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -675,7 +707,7 @@ const heartBtn=d=>{const on=isSaved(d.b);return `<button class="ib hb" type="but
 /* "Report an issue": opens a prefilled GitHub issue form (.github/ISSUE_TEMPLATE/perk-report.yml) */
 const repURL=d=>"https://github.com/aliaabdulaziz/birthday/issues/new?"+new URLSearchParams({template:"perk-report.yml",title:"Perk report: "+d.b+" ("+where()+")",perk:d.b+": "+d.p,country:where(),link:perkURL(d)}).toString();
 const shareBtn=d=>`<button class="shb" type="button" data-share="${esc(d.b)}" aria-label="Share ${esc(d.b)} perk">${SHSVG}Share</button>`;
-const card=d=>`<article class="cp" id="${slug(d.b)}"><div class="top"><div class="cat"><span>${esc(C[d.c])}</span><span class="flag ${d.ok?"ok":""}">${d.ok?"Recently confirmed":"Check first"}</span>${heartBtn(d)}<button class="ib" type="button" data-src aria-expanded="false" aria-controls="src-${slug(d.b)}" aria-label="Sources for ${esc(d.b)}" title="Sources">${ISVG}</button></div><div class="src" id="src-${slug(d.b)}" hidden><b>Source${d.s.length>1?"s":""}</b>${d.s.map(k=>`<a href="${esc(S[k][1])}" target="_blank" rel="noopener">${esc(S[k][0])}</a>`).join("")}</div><h3>${esc(d.b)}</h3><p class="perk">${esc(d.p)}</p><dl><dt>Claim</dt><dd>${esc(d.h)}</dd><dt>Catch</dt><dd>${esc(d.k)}</dd><dt>When</dt><dd>${esc(d.w)}</dd></dl><div class="tags">${d.f?'<span class="tag go">Free to join</span>':'<span class="tag ah">Fee or criteria to join</span>'}${d.n?'<span class="tag go">No spend needed</span>':'<span class="tag ah">Spend needed</span>'}${utag(d)}</div><div class="acts">${pinBtn(d)}${shareBtn(d)}<a class="rep" href="${esc(repURL(d))}" target="_blank" rel="noopener">Report an issue</a></div></div></article>`;
+const card=d=>`<article class="cp" id="${slug(d.b)}"><div class="top"><div class="cat"><span>${esc(C[d.c])}</span><span class="flag ${d.ok?"ok":""}">${d.ok?"Recently confirmed":"Check first"}</span>${heartBtn(d)}<button class="ib" type="button" data-src aria-expanded="false" aria-controls="src-${slug(d.b)}" aria-label="Sources for ${esc(d.b)}" title="Sources">${ISVG}</button></div><div class="src" id="src-${slug(d.b)}" hidden><b>Source${d.s.length>1?"s":""}</b>${d.s.map(k=>`<a href="${esc(S[k][1])}" target="_blank" rel="noopener">${esc(S[k][0])}</a>`).join("")}</div><h3>${esc(d.b)}</h3><p class="perk">${esc(d.p)}</p><dl><dt>Claim</dt><dd>${esc(d.h)}</dd><dt>Catch</dt><dd>${esc(d.k)}</dd><dt>When</dt><dd>${esc(d.w)}</dd></dl><div class="tags">${d.f?'<span class="tag go">Free to join</span>':'<span class="tag ah">Fee or criteria to join</span>'}${d.n?'<span class="tag go">No spend needed</span>':'<span class="tag ah">Spend needed</span>'}${utag(d)}</div><div class="acts">${pinBtn(d)}${shareBtn(d)}<a class="rep" href="${esc(repURL(d))}" target="_blank" rel="noopener" data-report="${esc(d.b)}">Report an issue</a></div></div></article>`;
 const hasMap=typeof L!=="undefined"&&typeof L.markerClusterGroup==="function";
 const BOUNDS={sg:[[1.21,103.6],[1.47,104.04]],my:[[0.85,99.6],[7.4,119.3]]};
 let map=null,cl=null,showMap=true,base=[];
@@ -742,7 +774,7 @@ setShow(hasMap&&showMap);nAct();
 /* sharing */
 const SITE=/^https?:$/.test(location.protocol)?location.origin+location.pathname:"https://birthday.hungryalia.workers.dev/";
 const perkURL=d=>SITE+"#"+cc+"/"+slug(d.b).slice(3);
-let toastT=0;const toast=m=>{const t=$("toast"),dg=$("plan");(dg&&dg.open?dg:document.body).appendChild(t);t.textContent=m;t.classList.add("on");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("on"),3200)};
+let toastT=0;const toast=m=>{const t=$("toast");(document.querySelector("dialog[open]")||document.body).appendChild(t);t.textContent=m;t.classList.add("on");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("on"),3200)};
 const copyText=async s=>{try{await navigator.clipboard.writeText(s);return true}catch(e){const ta=document.createElement("textarea");ta.value=s;ta.setAttribute("readonly","");ta.style.cssText="position:fixed;opacity:0";document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand("copy")}catch(e2){}ta.remove();return ok}};
 const shareIt=async(title,text,url)=>{
   if(navigator.share&&matchMedia("(pointer:coarse)").matches){try{await navigator.share({title,text,url});return}catch(e){if(e.name==="AbortError")return}}
@@ -824,6 +856,34 @@ $("pCal").addEventListener("click",()=>{
   toast("Reminder for "+fmt(day,1)+" downloaded. Open it to add it to your calendar.");
 });
 if(hp.k==="plan"||location.hash==="#plan")openPlan();
+/* report form: posts to /api/report on this Worker; falls back to the GitHub issue link until it's set up */
+let repCfg=null,repD=null,tsId=null,tsTok="",tsLoad=null;
+if(/^https?:$/.test(location.protocol))fetch("/api/report",{headers:{accept:"application/json"}}).then(r=>r.ok?r.json():null).then(j=>{repCfg=j&&j.enabled&&j.siteKey?j:null}).catch(()=>{});
+const rdlg=$("rep"),rErr=$("repErr");
+const loadTs=()=>tsLoad||(tsLoad=new Promise((ok,no)=>{if(window.turnstile)return ok();const s=document.createElement("script");s.src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";s.async=true;s.onload=()=>ok();s.onerror=()=>{tsLoad=null;no()};document.head.appendChild(s)}));
+const repMsg=m=>{rErr.textContent=m||"";rErr.hidden=!m};
+const openReport=async d=>{
+  repD=d;$("repPerk").textContent=d.b+" · "+where();$("repOffer").textContent=d.p;$("repForm").reset();repMsg("");$("repSend").disabled=false;
+  if(rdlg.showModal)rdlg.showModal();else rdlg.setAttribute("open","");
+  try{await loadTs();if(tsId===null)tsId=turnstile.render("#repTs",{sitekey:repCfg.siteKey,size:"flexible",callback:t=>{tsTok=t},"expired-callback":()=>{tsTok=""},"error-callback":()=>{tsTok=""}});else{turnstile.reset(tsId);tsTok=""}}
+  catch(e){repMsg("The bot check couldn’t load. Check your connection and try again.")}
+};
+$("grid").addEventListener("click",e=>{const a=e.target.closest("[data-report]");if(!a||!repCfg)return;const d=D.find(x=>x.b===a.dataset.report);if(!d)return;e.preventDefault();openReport(d)});
+rdlg.addEventListener("click",e=>{if(e.target===rdlg)rdlg.close()});
+$("repForm").addEventListener("input",()=>repMsg(""));
+$("repForm").addEventListener("submit",async e=>{
+  e.preventDefault();const f=e.target,pr=(f.querySelector("input[name=problem]:checked")||{}).value,note=$("repNote").value.trim();
+  if(!pr)return repMsg("Please pick what’s wrong.");
+  if(pr==="other"&&!note)return repMsg("Please add a short note so we know what to fix.");
+  if(!tsTok)return repMsg("Please wait a moment for the bot check to finish, then send again.");
+  const b=$("repSend");b.disabled=true;b.textContent="Sending…";repMsg("");
+  try{const r=await fetch("/api/report",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({cc,perk:repD.b,offer:repD.p,problem:pr,note,token:tsTok,website:$("repHp").value})});
+    const j=await r.json().catch(()=>({}));
+    if(r.ok&&j.ok){rdlg.close();toast("Thanks! Your report was sent.")}
+    else{repMsg(j.error||"Could not send the report. Please try again.");if(tsId!==null){turnstile.reset(tsId);tsTok=""}}
+  }catch(err){repMsg("Could not send the report. Check your connection and try again.")}
+  b.disabled=false;b.textContent="Send report";
+});
 /* cake decorations */
 const ns="http://www.w3.org/2000/svg";
 let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;

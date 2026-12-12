@@ -18,8 +18,8 @@ A single-page website listing birthday freebies and discounts in **Singapore** a
 - **Link previews**: Open Graph tags plus `public/og.png` (1200×630) so links preview nicely in WhatsApp and other chats.
 - **Plan my birthday**: a button in the hero (or `#sg/plan`, `#my/plan`, `#plan`) opens a checklist. Pick your birthday month and country and perks are grouped into: sign up before the deadline (`u: "ahead"`), sign up early to be safe (no `u`), join any time (`u: "now"`) and no sign-up (`u: "none"`). Deadlines default to the day before the month starts; a lead time in `ul` like "30+ days before your birthday month" or "2+ weeks before" moves it earlier. Ticks, month and filters are kept in `localStorage` (key `sgbday-me`). "Add reminder to calendar" downloads an `.ics` event a week before the earliest deadline.
 - **My list**: a heart on each coupon saves it (per country, `localStorage` key `sgbday-me`); the "♥ My list" chip shows only saved perks, and the planner can filter to them.
-- **Report an issue**: each coupon links to a prefilled GitHub issue form (`.github/ISSUE_TEMPLATE/perk-report.yml`) with the perk, country and link filled in. Reporters need a GitHub account.
-- No build step, no dependencies: everything (HTML, CSS, JS and data) lives in `public/index.html`.
+- **Report an issue**: each coupon has a link that opens a short form (what's wrong + optional note, no sign-in). It posts to `/api/report` on the Worker (`src/worker.js`), which checks Cloudflare Turnstile, rate-limits per IP (5/min) and opens a GitHub issue with a fine-grained token. Until the Worker is configured (see below), the link falls back to a prefilled GitHub issue form (`.github/ISSUE_TEMPLATE/perk-report.yml`).
+- No build step, no dependencies: everything (HTML, CSS, JS and data) lives in `public/index.html`; `src/worker.js` only handles `/api/report`.
 
 ## Repository layout
 
@@ -97,3 +97,16 @@ npx wrangler dev       # or just open public/index.html in a browser
 ## Map pins
 
 Outlet locations come from OpenStreetMap via the Overpass API. To refresh them: run `bash scripts/osm/fetch.sh` (writes `osm-sg.json` and `osm-my.json`), then `python3 scripts/osm/build.py sg scripts/osm/osm-sg.json` (and `my`) to produce `P_sg.json` / `P_my.json`, and paste those into the `P_SG` / `P_MY` objects in `public/index.html`. Brand matching rules live in `match.json` and `build.py`.
+
+## Report form setup
+
+The report form needs four settings on the `birthday` Worker. Until all four exist, cards fall back to the GitHub issue link.
+
+| Name | Kind | Where |
+| --- | --- | --- |
+| `GITHUB_REPO` | var | `wrangler.jsonc` (already `aliaabdulaziz/birthday`) |
+| `TURNSTILE_SITEKEY` | var (public) | `wrangler.jsonc`, both top level and `previews.vars` |
+| `TURNSTILE_SECRET` | secret | Cloudflare dashboard > Workers & Pages > birthday > Settings > Variables and secrets |
+| `GITHUB_TOKEN` | secret | same place; a fine-grained token with **Issues: Read and write** on this repo only |
+
+Add the two secrets under both **Production** and **Previews Base** if you want to test on PR previews (Previews Base only applies to previews created afterwards). The Turnstile widget's hostname should be `hungryalia.workers.dev` (covers the live site and previews), plus any custom domain.
