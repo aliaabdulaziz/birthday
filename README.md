@@ -109,4 +109,4 @@ The report form needs four settings on the `birthday` Worker. Until all four exi
 | `TURNSTILE_SECRET` | secret | Cloudflare dashboard > Workers & Pages > birthday > Settings > Variables and secrets |
 | `GITHUB_TOKEN` | secret | same place; a fine-grained token with **Issues: Read and write** on this repo only |
 
-Add the two secrets under both **Production** and **Previews Base** if you want to test on PR previews (Previews Base only applies to previews created afterwards). The Turnstile widget's hostname should be `hungryalia.workers.dev` (covers the live site and previews), plus any custom domain.
+Add the two secrets under both **Production** and **Previews Base** if you want to test on PR previews (Previews Base only applies to previews created afterwards). The Turnstile widget (site key in `wrangler.jsonc`) needs the hostnames `birthdaylah.com` and `hungryalia.workers.dev` (the second covers PR previews).

@@ -14,7 +14,7 @@
   // The report form stays hidden (cards fall back to a GitHub link) until all four are present.
   "vars": {
     "GITHUB_REPO": "aliaabdulaziz/birthday",
-    "TURNSTILE_SITEKEY": ""
+    "TURNSTILE_SITEKEY": "0x4AAAAAAGsRCL9dXMHRQx_t"
   },
   // At most 5 reports per visitor IP per minute (per Cloudflare location)
   "ratelimits": [
@@ -25,7 +25,7 @@
   "previews": {
     "vars": {
       "GITHUB_REPO": "aliaabdulaziz/birthday",
-      "TURNSTILE_SITEKEY": ""
+      "TURNSTILE_SITEKEY": "0x4AAAAAAGsRCL9dXMHRQx_t"
     },
     "ratelimits": [
       { "name": "REPORT_LIMIT", "namespace_id": "4802", "simple": { "limit": 5, "period": 60 } }
