@@ -278,6 +278,21 @@ html:has(.plan[open]){overflow:hidden}
 #grid:focus{outline:none}
 .maploading{margin:0;padding:14px;font-size:14px;color:var(--mut)}
 @media(pointer:coarse){.ib{width:44px;height:44px}.ibs{margin:-12px -12px -12px 0}.pinb{min-height:44px}.info .rep{padding:12px 0 8px}}
+/* suggest a perk */
+.sugcta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-top:18px;padding:16px 18px;border-radius:14px;border:2px dashed var(--line);background:var(--card)}
+.sugcta[hidden]{display:none}
+.sugcta>div{flex:1 1 16em;display:flex;flex-direction:column;gap:2px}
+.sugcta b{font-size:16.5px}.sugcta span{font-size:14.5px;color:var(--mut)}
+.sform .fld{display:flex;flex-direction:column;gap:6px;font-weight:700}
+.sform .fld small{font-weight:400;color:var(--mut)}
+.sform input:not([type=radio]):not(.hp),.sform select,.sform textarea{font:16px/1.45 "DM Sans",sans-serif;padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);width:100%}
+.sform textarea{resize:vertical;min-height:72px}
+.sform input:focus,.sform select:focus,.sform textarea:focus{outline:3px solid var(--sun);outline-offset:1px}
+.sform .fld:focus-within{outline:none}
+.sform .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:600px){.sform .two{grid-template-columns:1fr}}
+.dup{margin:0;font-size:13.5px;font-weight:500;color:#6b4a00;background:#fff1c7;border-radius:10px;padding:6px 10px}.dup[hidden]{display:none}
+.dup button{font:inherit;font-weight:700;border:0;background:none;color:inherit;text-decoration:underline;cursor:pointer;padding:0}
 </style>
 </head>
 <body>
@@ -335,7 +350,8 @@ html:has(.plan[open]){overflow:hidden}
     </aside>
     <div class="list">
       <div class="grid" id="grid" tabindex="-1"></div>
-      <div class="empty" id="empty" hidden><span id="emptyMsg">No perks match.</span><br><button class="chip" id="reset">Clear filters</button></div>
+      <div class="empty" id="empty" hidden><span id="emptyMsg">No perks match.</span><br><button class="chip" id="reset">Clear filters</button> <button class="chip" type="button" data-suggest hidden>Know one we’re missing? Suggest it</button></div>
+      <div class="sugcta" id="sugCta" hidden><div><b>Know a birthday perk we’re missing?</b><span>Tell us about it and we’ll check it and add it. No sign-in needed.</span></div><button class="pbtn" type="button" data-suggest>Suggest a perk</button></div>
     </div>
   </div>
 </main>
@@ -382,6 +398,28 @@ html:has(.plan[open]){overflow:hidden}
     <div id="repTs"></div>
     <p class="rerr" id="repErr" role="alert" hidden></p>
     <button class="pbtn" type="submit" id="repSend">Send report</button>
+    <p class="rfine">No sign-in needed. Please don’t include personal details.</p>
+  </form>
+</dialog>
+<dialog class="plan rdl" id="sug" aria-labelledby="sugH">
+  <form method="dialog" class="ph"><h2 id="sugH">Suggest a perk</h2><button class="px" aria-label="Close">✕</button></form>
+  <form class="pbody rform sform" id="sugForm" novalidate>
+    <p class="rfine" style="font-size:14.5px">Know a place that gives something for your birthday? Tell us and we’ll check it before adding it.</p>
+    <div class="two">
+      <label class="fld"><span>Country</span><select id="sgCc"><option value="sg">Singapore</option><option value="my">Malaysia</option></select></label>
+      <label class="fld"><span>Category</span><select id="sgCat"><option value="">Choose…</option><option value="drink">Cafés & drinks</option><option value="sweet">Desserts & bakeries</option><option value="fast">Fast food</option><option value="dine">Restaurants & buffets</option><option value="fun">Attractions & fun</option><option value="shop">Retail & shopping</option><option value="beauty">Beauty</option><option value="bank">Banks & cards</option><option value="hotel">Hotels & bars</option><option value="other">Not sure / other</option></select></label>
+    </div>
+    <label class="fld"><span>Store or brand</span><input id="sgStore" maxlength="80" autocomplete="off" placeholder="e.g. Toast Box"></label>
+    <p class="dup" id="sgDup" hidden></p>
+    <label class="fld"><span>The birthday perk</span><textarea id="sgPerk" maxlength="400" rows="2" placeholder="e.g. Free kaya toast set in your birthday month"></textarea></label>
+    <label class="fld"><span>How to claim it <small>(optional)</small></span><input id="sgClaim" maxlength="400" placeholder="e.g. Show the app and your IC at the counter"></label>
+    <label class="fld"><span>Any catch? <small>(optional)</small></span><input id="sgCatch" maxlength="400" placeholder="e.g. Members only, min spend $10"></label>
+    <label class="fld"><span>Where did you see it? <small>(link, optional)</small></span><input id="sgSrc" type="url" inputmode="url" maxlength="500" placeholder="https://"></label>
+    <label class="fld"><span>Anything else? <small>(optional)</small></span><textarea id="sgNote" maxlength="1500" rows="2"></textarea></label>
+    <input class="hp" id="sgHp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div id="sugTs"></div>
+    <p class="rerr" id="sugErr" role="alert" hidden></p>
+    <button class="pbtn" type="submit" id="sugSend">Send suggestion</button>
     <p class="rfine">No sign-in needed. Please don’t include personal details.</p>
   </form>
 </dialog>
@@ -917,7 +955,7 @@ $("pCal").addEventListener("click",()=>{
 if(hp.k==="plan"||location.hash==="#plan")openPlan();
 /* report form: posts to /api/report on this Worker; falls back to the GitHub issue link until it's set up */
 let repCfg=null,repD=null,tsId=null,tsTok="",tsLoad=null;
-if(/^https?:$/.test(location.protocol))fetch("/api/report",{headers:{accept:"application/json"}}).then(r=>r.ok?r.json():null).then(j=>{repCfg=j&&j.enabled&&j.siteKey?j:null}).catch(()=>{});
+if(/^https?:$/.test(location.protocol))fetch("/api/report",{headers:{accept:"application/json"}}).then(r=>r.ok?r.json():null).then(j=>{repCfg=j&&j.enabled&&j.siteKey?j:null;if(repCfg){$("sugCta").hidden=false;document.querySelectorAll("#empty [data-suggest]").forEach(b=>b.hidden=false)}}).catch(()=>{});
 const rdlg=$("rep"),rErr=$("repErr");
 const loadTs=()=>tsLoad||(tsLoad=new Promise((ok,no)=>{if(window.turnstile)return ok();const s=document.createElement("script");s.src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";s.async=true;s.onload=()=>ok();s.onerror=()=>{tsLoad=null;no()};document.head.appendChild(s)}));
 const repMsg=m=>{rErr.textContent=m||"";rErr.hidden=!m};
@@ -942,6 +980,36 @@ $("repForm").addEventListener("submit",async e=>{
     else{repMsg(j.error||"Could not send the report. Please try again.");if(tsId!==null){turnstile.reset(tsId);tsTok=""}}
   }catch(err){repMsg("Could not send the report. Check your connection and try again.")}
   b.disabled=false;b.textContent="Send report";
+});
+/* suggest a perk: posts to /api/suggest, which opens a "perk-suggestion" GitHub issue for review */
+const sdlg=$("sug"),sErr=$("sugErr");let sugTsId=null,sugTok="";
+const sugMsg=m=>{sErr.textContent=m||"";sErr.hidden=!m};
+const norm=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,"");
+const sugDup=()=>{const c=$("sgCc").value,v=norm($("sgStore").value),el=$("sgDup");const d=v.length>2&&CC[c]&&CC[c].D.find(x=>{const n=norm(x.b);return n===v||n.startsWith(v)||v.startsWith(n)});
+  el.hidden=!d;if(d)el.innerHTML=`We already list <b>${esc(d.b)}</b>. If its perk has changed, use <button type="button" data-goreport="${esc(d.b)}">Report an issue</button> on its card instead.`};
+const openSuggest=async()=>{
+  $("sugForm").reset();$("sgCc").value=cc;$("sgCat").value=cat!=="all"&&cat!=="saved"&&C[cat]?cat:"";const q=$("q").value.trim();if(q&&!D.some(d=>norm(d.b).includes(norm(q))))$("sgStore").value=q;sugDup();sugMsg("");$("sugSend").disabled=false;
+  if(sdlg.showModal)sdlg.showModal();else sdlg.setAttribute("open","");
+  try{await loadTs();if(sugTsId===null)sugTsId=turnstile.render("#sugTs",{sitekey:repCfg.siteKey,size:"flexible",callback:t=>{sugTok=t},"expired-callback":()=>{sugTok=""},"error-callback":()=>{sugTok=""}});else{turnstile.reset(sugTsId);sugTok=""}}
+  catch(e){sugMsg("The bot check couldn’t load. Check your connection and try again.")}
+};
+document.addEventListener("click",e=>{const b=e.target.closest("[data-suggest]");if(!b||!repCfg)return;e.preventDefault();openSuggest()});
+sdlg.addEventListener("click",e=>{if(e.target===sdlg){sdlg.close();return}const g=e.target.closest("[data-goreport]");if(!g)return;const c=$("sgCc").value,d=CC[c].D.find(x=>x.b===g.dataset.goreport);if(!d)return;sdlg.close();if(c!==cc){setCC(c);render()}openReport(d)});
+$("sgStore").addEventListener("input",sugDup);$("sgCc").addEventListener("change",sugDup);
+$("sugForm").addEventListener("input",()=>sugMsg(""));
+$("sugForm").addEventListener("submit",async e=>{
+  e.preventDefault();const v=id=>$(id).value.trim(),store=v("sgStore"),perk=v("sgPerk"),src=v("sgSrc");
+  if(!store)return sugMsg("Please add the store or brand name.");
+  if(!perk)return sugMsg("Please describe the birthday perk.");
+  if(src&&!/^https?:\/\/\S+\.\S+$/i.test(src))return sugMsg("The link should start with https://");
+  if(!sugTok)return sugMsg("Please wait a moment for the bot check to finish, then send again.");
+  const b=$("sugSend");b.disabled=true;b.textContent="Sending…";sugMsg("");
+  try{const r=await fetch("/api/suggest",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({cc:v("sgCc"),cat:v("sgCat"),store,perk,claim:v("sgClaim"),katch:v("sgCatch"),source:src,note:v("sgNote"),token:sugTok,website:$("sgHp").value})});
+    const j=await r.json().catch(()=>({}));
+    if(r.ok&&j.ok){sdlg.close();toast("Thanks! We’ll check it and add it if it holds up.")}
+    else{sugMsg(j.error||"Could not send it. Please try again.");if(sugTsId!==null){turnstile.reset(sugTsId);sugTok=""}}
+  }catch(err){sugMsg("Could not send it. Check your connection and try again.")}
+  b.disabled=false;b.textContent="Send suggestion";
 });
 /* cake decorations */
 const ns="http://www.w3.org/2000/svg";
