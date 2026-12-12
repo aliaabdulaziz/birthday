@@ -111,8 +111,48 @@ h2{font:400 30px/1.1 Shrikhand,Georgia,serif;margin:0 0 14px}
 footer{background:var(--rasp);color:#ffe6ee;font-size:14px}
 footer a{color:#fff}
 footer p{margin:0 0 8px;max-width:80ch}
-@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.cake{height:200px;order:2}.hero .txt{order:1}.stats{order:3}}
-@media(max-width:600px){.count{margin-left:0;width:100%}dl{grid-template-columns:minmax(0,1fr)}dt{margin-top:4px}}
+/* phone layout */
+.opts{display:contents}
+.fbtn{display:none;flex:none;font:500 15px "DM Sans",sans-serif;border:2px solid var(--line);border-radius:999px;padding:0 14px;min-height:44px;background:var(--card);color:var(--ink);cursor:pointer;align-items:center;gap:6px}
+.fbtn[aria-expanded=true]{background:var(--rasp);border-color:var(--rasp);color:#fff}
+.fbtn i{font-style:normal;font-size:12.5px;font-weight:700;min-width:20px;height:20px;border-radius:999px;background:var(--sun);color:#2a0a17;display:inline-grid;place-items:center;padding:0 5px}
+.mapbox{isolation:isolate}
+.fbtn i[hidden]{display:none}
+@media(max-width:760px){
+.hero.band{padding-block:20px 16px}
+h1{font-size:clamp(30px,9vw,40px);margin-bottom:8px}
+.lede{font-size:15.5px;margin-bottom:12px}
+.cc{margin-bottom:10px}
+.cake{height:120px}
+.note{margin-top:10px;font-size:13px}
+.bar{padding:8px max(4vw,12px)}
+.bar .wrap{gap:8px}
+.row{flex-wrap:wrap;gap:8px}
+#q{flex:1 1 0;min-height:44px;padding:9px 14px}
+.fbtn{display:inline-flex}
+.opts{display:none}
+.bar.open .opts{display:flex;flex-wrap:wrap;gap:8px;width:100%;max-height:calc(60vh);overflow:auto}
+.tog,.sel{min-height:40px}
+.count{font-size:13px;margin:0;width:100%}
+.chips{margin:0 calc(-1 * max(4vw,12px));padding:0 max(4vw,12px) 2px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{min-height:38px;padding:0 12px}
+main.band{padding:14px max(4vw,12px) 24px}
+.lay{gap:14px}
+.mapbox{border-radius:12px}
+#map{height:min(46vh,300px)}
+.maphead{padding:6px 8px;font-size:12.5px}
+.maphead span{flex:1 1 9em}
+.mbtn{min-height:32px;padding:0 10px;font-size:13px}
+.grid{gap:12px}
+.cp .top{padding:14px 14px 12px}
+.cp h3{font-size:18.5px}
+.perk{font-size:16px}
+.stub{padding:9px 14px 11px}
+}
+@media(max-width:600px){.stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.stat{padding:8px 10px}.stat b{font-size:24px}.stat span{font-size:12.5px;line-height:1.3;display:block}}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.cake{height:120px;order:2}.hero .txt{order:1}.stats{order:3}}
+@media(max-width:600px){.count{margin-left:0;width:100%}.cake{display:none}}
 </style>
 </head>
 <body>
@@ -147,11 +187,14 @@ footer p{margin:0 0 8px;max-width:80ch}
   <div class="wrap">
     <div class="row">
       <input id="q" type="search" placeholder="Search a brand or perk, e.g. buffet, cake, Starbucks" aria-label="Search perks">
+      <button class="fbtn" id="fBtn" type="button" aria-expanded="false" aria-controls="opts">Filters<i id="fN" hidden></i></button>
+      <div class="opts" id="opts">
       <label class="tog"><input type="checkbox" id="fFree"> Free to join</label>
       <label class="tog"><input type="checkbox" id="fNoMin"> No minimum spend</label>
       <label class="tog"><input type="checkbox" id="fOk"> Recently confirmed</label>
       <label class="tog" id="anyLab" title="Banks, online perks and places we have no location for"><input type="checkbox" id="fAny" checked> Include perks with no pin</label>
       <label class="sel"><span>Sign-up</span><select id="fU" aria-label="Sign-up timing"><option value="">Any timing</option><option value="now">Can still join this month</option><option value="none">No sign-up needed</option><option value="ahead">Must join ahead</option></select></label>
+      </div>
       <span class="count" id="count"></span>
     </div>
     <div class="chips" id="chips" role="toolbar" aria-label="Categories"></div>
@@ -161,7 +204,7 @@ footer p{margin:0 0 8px;max-width:80ch}
 <main class="band">
   <div class="wrap lay" id="lay">
     <aside class="mapbox" id="mapbox" aria-label="Map of perk locations">
-      <div class="maphead"><span id="maphint">Move or zoom the map and the list keeps only perks with a pin in view.</span><button class="mbtn" id="mapReset" type="button">Reset view</button><button class="mbtn" id="mapHide" type="button" aria-expanded="true">Hide map</button></div>
+      <div class="maphead"><span id="maphint">Pan or zoom the map to filter the list to what’s in view.</span><button class="mbtn" id="mapReset" type="button">Reset view</button><button class="mbtn" id="mapHide" type="button" aria-expanded="true">Hide map</button></div>
       <div id="map"></div>
     </aside>
     <div class="list">
@@ -544,6 +587,10 @@ const hc=location.hash.slice(1).toLowerCase();
 const startCC=CC[hc]?hc:(s&&CC[s.cc]?s.cc:"sg");
 if(s&&(s.cc||"sg")===startCC){cat=C[s.cat]?s.cat:"all";$("q").value=s.q||"";$("fFree").checked=!!s.fF;$("fNoMin").checked=!!s.fN;$("fOk").checked=!!s.fO;$("fU").value=["now","none","ahead"].includes(s.fU)?s.fU:"";if(s.fA===false)$("fAny").checked=false}
 if(s&&s.mh)showMap=false;
+const fBtn=$("fBtn"),barEl=document.querySelector(".bar");
+const nAct=()=>{const n=["fFree","fNoMin","fOk"].filter(id=>$(id).checked).length+($("fU").value?1:0)+($("fAny").checked||$("anyLab").hidden?0:1);$("fN").hidden=!n;$("fN").textContent=n};
+fBtn.addEventListener("click",()=>{const o=!barEl.classList.contains("open");barEl.classList.toggle("open",o);fBtn.setAttribute("aria-expanded",o);setBar()});
+["fFree","fNoMin","fOk","fU","fAny"].forEach(id=>$(id).addEventListener("input",nAct));$("reset").addEventListener("click",nAct);
 const setBar=()=>document.documentElement.style.setProperty("--barh",document.querySelector(".bar").offsetHeight+"px");
 setBar();addEventListener("resize",setBar);
 const setShow=v=>{showMap=v;$("lay").classList.toggle("nomap",!v);$("mapHide").textContent=v?"Hide map":"Show map";$("mapHide").setAttribute("aria-expanded",v);$("anyLab").hidden=!v;if(v&&map){map.invalidateSize();fitCC()}};
@@ -561,7 +608,7 @@ if(hasMap){
   $("map").outerHTML='<p class="nomapmsg">The map could not load here, so all perks are listed.</p>';$("mapReset").hidden=true;$("mapHide").hidden=true;$("maphint").hidden=true;$("anyLab").hidden=true;
 }
 setCC(startCC,true);
-setShow(hasMap&&showMap);
+setShow(hasMap&&showMap);nAct();
 addEventListener("hashchange",()=>{const h=location.hash.slice(1).toLowerCase();if(CC[h]&&h!==cc){setCC(h);render()}});
 render();
 /* cake decorations */
