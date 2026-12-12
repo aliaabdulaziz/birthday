@@ -118,6 +118,8 @@ footer p{margin:0 0 8px;max-width:80ch}
 .fbtn i{font-style:normal;font-size:12.5px;font-weight:700;min-width:20px;height:20px;border-radius:999px;background:var(--sun);color:#2a0a17;display:inline-grid;place-items:center;padding:0 5px}
 .mapbox{isolation:isolate}
 .fbtn i[hidden]{display:none}
+.focusbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;color:var(--ink)}.focusbar[hidden]{display:none}.focusbar b{font-weight:700}
+.mbtn.on{background:var(--rasp);color:#fff}
 @media(max-width:760px){
 .hero.band{padding-block:20px 16px}
 h1{font-size:clamp(30px,9vw,40px);margin-bottom:8px}
@@ -204,7 +206,7 @@ main.band{padding:14px max(4vw,12px) 24px}
 <main class="band">
   <div class="wrap lay" id="lay">
     <aside class="mapbox" id="mapbox" aria-label="Map of perk locations">
-      <div class="maphead"><span id="maphint">Pan or zoom the map to filter the list to what’s in view.</span><button class="mbtn" id="mapReset" type="button">Reset view</button><button class="mbtn" id="mapHide" type="button" aria-expanded="true">Hide map</button></div>
+      <div class="maphead"><span id="focusBar" class="focusbar" hidden><span>Only <b id="focusName"></b></span><button class="mbtn on" id="focusClear" type="button">Show all ✕</button></span><span id="maphint">Pan or zoom the map to filter the list to what’s in view.</span><button class="mbtn" id="mapReset" type="button">Reset view</button><button class="mbtn" id="mapHide" type="button" aria-expanded="true">Hide map</button></div>
       <div id="map"></div>
     </aside>
     <div class="list">
@@ -550,7 +552,7 @@ const setCC=(c,keep)=>{cc=CC[c]?c:"sg";const x=CC[cc];S=x.S;D=x.D;P=x.P||{};if(!
 $("h1").textContent=x.h1;$("checked").textContent=x.checked;$("q").placeholder=x.ph;$("tips").innerHTML=x.tips;$("foot").textContent=x.foot;
 document.title=x.h1;document.documentElement.lang=cc==="my"?"en-MY":"en-SG";
 document.querySelectorAll(".cc button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.cc===cc));
-setup();base=[];if(map)fitCC();};
+setup();base=[];focus=null;if(map)fitCC();};
 const utag=d=>d.u==="ahead"?`<span class="tag ah" title="${esc(d.ul||"")}">Join ahead${d.ul?": "+esc(d.ul):""}</span>`:d.u==="now"?`<span class="tag go">Can join this month${d.ul?": "+esc(d.ul):""}</span>`:d.u==="none"?'<span class="tag go">No sign-up needed</span>':'<span class="tag">Sign-up timing not stated</span>';
 const slug=b=>"cp-"+b.toLowerCase().replace(/[^a-z0-9]+/g,"-");
 const pinTag=d=>{if(!hasMap)return "";const n=(P[d.b]||[]).length;return n?`<button class="tag pinb" type="button" data-pin="${esc(d.b)}">📍 ${n} ${n>1?"places":"place"} on map</button>`:'<span class="tag">No map pin</span>'};
@@ -560,8 +562,11 @@ const BOUNDS={sg:[[1.21,103.6],[1.47,104.04]],my:[[0.85,99.6],[7.4,119.3]]};
 let map=null,cl=null,showMap=true,base=[];
 const fitCC=()=>map.fitBounds(BOUNDS[cc]||BOUNDS.sg);
 const geoOn=()=>!!(map&&showMap);
+let focus=null;
+const setFocusUI=()=>{$("focusBar").hidden=!focus;$("maphint").hidden=!!focus;$("mapReset").hidden=!!focus;if(focus)$("focusName").textContent=focus};
 const list=()=>{
   let r=base;
+  if(focus){r=base.filter(d=>d.b===focus);$("grid").innerHTML=r.map(card).join("");$("empty").hidden=true;$("count").textContent=`Showing only ${focus} · ${(P[focus]||[]).length} places on the map`;return}
   if(geoOn()){const bd=map.getBounds(),any=$("fAny").checked;r=base.filter(d=>P[d.b]&&P[d.b].some(x=>bd.contains([x[0],x[1]])));if(any)r=r.concat(base.filter(d=>!P[d.b]))}
   $("grid").innerHTML=r.map(card).join("");
   $("empty").hidden=r.length>0;
@@ -569,18 +574,19 @@ const list=()=>{
   $("count").textContent=`Showing ${r.length} of ${D.length}`+(geoOn()?` · ${r.filter(d=>P[d.b]).length} with a pin in view`:"");
 };
 const pinIcon=hasMap?L.divIcon({className:"pin",iconSize:[18,18]}):null;
-const drawPins=()=>{if(!map)return;cl.clearLayers();const ms=[];base.forEach(d=>(P[d.b]||[]).forEach(x=>{const m=L.marker([x[0],x[1]],{icon:pinIcon,title:d.b,alt:d.b});m.bindPopup(()=>`<div class="pop"><b>${esc(d.b)}</b>${x[2]?`<span>${esc(x[2])}</span>`:""}<p>${esc(d.p)}</p><button class="chip" type="button" data-go="${esc(d.b)}">See coupon</button></div>`);ms.push(m)}));cl.addLayers(ms)};
+const drawPins=()=>{if(!map)return;cl.clearLayers();const ms=[];(focus?base.filter(d=>d.b===focus):base).forEach(d=>(P[d.b]||[]).forEach(x=>{const m=L.marker([x[0],x[1]],{icon:pinIcon,title:d.b,alt:d.b});m.bindPopup(()=>`<div class="pop"><b>${esc(d.b)}</b>${x[2]?`<span>${esc(x[2])}</span>`:""}<p>${esc(d.p)}</p><button class="chip" type="button" data-go="${esc(d.b)}">See coupon</button></div>`);ms.push(m)}));cl.addLayers(ms)};
 const render=()=>{
   const q=$("q").value.trim().toLowerCase();
   const fF=$("fFree").checked,fN=$("fNoMin").checked,fO=$("fOk").checked,fU=$("fU").value,fA=$("fAny").checked;
   base=D.filter(d=>(cat==="all"||d.c===cat)&&(!fF||d.f)&&(!fN||d.n)&&(!fO||d.ok)&&(!fU||(fU==="now"?(d.u==="now"||d.u==="none"):d.u===fU))&&(!q||(d.b+" "+d.p+" "+d.h+" "+d.k+" "+C[d.c]).toLowerCase().includes(q))).sort((a,b)=>a.b.localeCompare(b.b));
-  drawPins();list();
+  if(focus&&!base.some(d=>d.b===focus))focus=null;
+  setFocusUI();drawPins();list();
   try{history.replaceState(null,"","#"+cc)}catch(e){}
   try{localStorage.setItem("sgbday",JSON.stringify({cc,cat,q:$("q").value,fF,fN,fO,fU,fA,mh:!showMap}))}catch(e){}
 };
 chips.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;cat=b.dataset.c;chips.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x===b));render()});
 ["q","fFree","fNoMin","fOk","fU","fAny"].forEach(id=>$(id).addEventListener("input",render));
-$("reset").addEventListener("click",()=>{cat="all";$("q").value="";$("fAny").checked=true;if(map)fitCC();["fFree","fNoMin","fOk"].forEach(id=>$(id).checked=false);$("fU").value="";chips.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x.dataset.c==="all"));render()});
+$("reset").addEventListener("click",()=>{cat="all";focus=null;$("q").value="";$("fAny").checked=true;if(map)fitCC();["fFree","fNoMin","fOk"].forEach(id=>$(id).checked=false);$("fU").value="";chips.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x.dataset.c==="all"));render()});
 document.querySelector(".cc").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.dataset.cc===cc)return;setCC(b.dataset.cc);render()});
 let s=null;try{s=JSON.parse(localStorage.getItem("sgbday")||"null")}catch(e){}
 const hc=location.hash.slice(1).toLowerCase();
@@ -600,10 +606,12 @@ if(hasMap){
   cl=L.markerClusterGroup({showCoverageOnHover:false,maxClusterRadius:48,chunkedLoading:true,iconCreateFunction:c=>L.divIcon({html:`<b>${c.getChildCount()}</b>`,className:"mcl",iconSize:[40,40]})});
   map.addLayer(cl);
   map.on("moveend",()=>{if(showMap)list()});
-  $("mapReset").addEventListener("click",fitCC);
+  $("mapReset").addEventListener("click",()=>{clearFocus();fitCC()});
   $("mapHide").addEventListener("click",()=>{setShow(!showMap);render()});
   $("map").addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(!b)return;const el=document.getElementById(slug(b.dataset.go));if(el){el.scrollIntoView({behavior:"smooth",block:"center"});el.classList.remove("flash");void el.offsetWidth;el.classList.add("flash")}});
-  $("grid").addEventListener("click",e=>{const b=e.target.closest("[data-pin]");if(!b)return;const pts=(P[b.dataset.pin]||[]).map(x=>[x[0],x[1]]);if(!pts.length)return;if(!showMap)setShow(true);map.fitBounds(L.latLngBounds(pts).pad(.15),{maxZoom:16});if(innerWidth<980)$("mapbox").scrollIntoView({behavior:"smooth",block:"start"})});
+  const clearFocus=()=>{if(!focus)return;focus=null;setFocusUI();drawPins();list()};
+  $("focusClear").addEventListener("click",()=>{clearFocus();fitCC()});
+  $("grid").addEventListener("click",e=>{const b=e.target.closest("[data-pin]");if(!b)return;const pts=(P[b.dataset.pin]||[]).map(x=>[x[0],x[1]]);if(!pts.length)return;if(!showMap)setShow(true);focus=b.dataset.pin;setFocusUI();drawPins();list();map.fitBounds(L.latLngBounds(pts).pad(.15),{maxZoom:16});scrollTo({top:$("lay").getBoundingClientRect().top+scrollY-document.querySelector(".bar").offsetHeight-12,behavior:"smooth"})});
 }else{
   $("map").outerHTML='<p class="nomapmsg">The map could not load here, so all perks are listed.</p>';$("mapReset").hidden=true;$("mapHide").hidden=true;$("maphint").hidden=true;$("anyLab").hidden=true;
 }
