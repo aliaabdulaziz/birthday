@@ -4,8 +4,8 @@ A single-page website listing birthday freebies and discounts in **Singapore** a
 
 **Live site:** https://birthdaylah.com
 
-- Singapore: https://birthdaylah.com/ (77 perks, last checked 12 Dec 2026)
-- Malaysia: https://birthdaylah.com/my (71 perks, last checked 12 Dec 2026)
+- Singapore: https://birthdaylah.com/ (79 perks, last checked 1 Jan 2027)
+- Malaysia: https://birthdaylah.com/my (74 perks, last checked 1 Jan 2027)
 
 ## Features
 
@@ -71,7 +71,7 @@ The "Can still join this month" filter shows both `"now"` and `"none"` perks. Th
 
 ### "Recently confirmed" vs "Check first"
 
-- **Recently confirmed** (`ok:1`): a brand page or at least one roundup updated **October 2026 or later** lists the perk with details.
+- **Recently confirmed** (`ok:1`): a brand page or at least one roundup updated in **late October 2026 or later** lists the perk with details.
 - **Check first** (`ok:0`): the only sources are older, thin or disagree with each other. Malaysian banks, hotels and beauty perks lean mostly on a single aggregator, so most are marked "Check first".
 
 ### Updating a perk
